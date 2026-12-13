@@ -3,21 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Liz Miranda</title>
-  <meta name="description" content="Liz Miranda is an oil painter based in Texas. Soft, dreamy paintings on canvas panels and stretched canvas.">
+  <title>Liz Miranda · Oil paintings</title>
+  <meta name="description" content="Liz Miranda is an oil painter based in Texas. Soft, dreamy original paintings on canvas panels and stretched canvas.">
   <meta name="author" content="Liz Miranda">
   <meta name="theme-color" content="#d4a39a">
   <meta name="robots" content="index, follow">
+  <!-- Link previews (texts, Facebook, X). Once the site has its address,
+       put the full https:// address in og:url and in front of the og:image path. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Liz Miranda">
+  <meta property="og:title" content="Liz Miranda · Soft, dreamy oil paintings">
+  <meta property="og:description" content="Liz Miranda is an oil painter based in Texas. Soft, dreamy original paintings on canvas panels and stretched canvas.">
+  <meta property="og:image" content="images/share-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An oil painter at work at an easel outdoors">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
+  <script>document.documentElement.classList.add("js");</script>
+</head><body>
   <a class="skip" href="#home">Skip to content</a>
 
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a class="brand" href="#home">
-        <img src="images/mark.jpg" alt="" width="46" height="46">
+        <img src="images/mark.jpg" alt="" width="40" height="40">
         <span>Liz Miranda</span>
       </a>
       <nav aria-label="Sections">
@@ -31,30 +43,40 @@
   </header>
 
   <main id="home">
-    <section class="hero" id="hero" aria-label="Home">
-      <div class="wrap hero-grid">
-        <a class="tile" href="#about">
-          <img src="images/tile-about.jpg" alt="">
-          <span>About Me</span>
-        </a>
-        <a class="tile" href="portfolio.html">
-          <img src="images/tile-portfolio.jpg" alt="">
-          <span>Portfolio</span>
-        </a>
-        <a class="tile" href="shop.html">
-          <img src="images/tile-shop.jpg" alt="">
-          <span>Shop</span>
-        </a>
-        <a class="tile" href="#contact">
-          <img src="images/tile-contact.jpg" alt="">
-          <span>Contact</span>
-        </a>
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-intro reveal">
+          <h1 id="hero-title">Soft, dreamy <em>oil paintings</em></h1>
+          <p>Original work by Liz Miranda, painted in Texas on canvas panel and stretched canvas.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="shop.html">Find your painting</a>
+            <a class="btn btn-ghost" href="portfolio.html">See the portfolio</a>
+          </div>
+        </div>
+        <div class="hero-grid reveal">
+          <a class="tile" href="#about">
+            <img src="images/tile-about.jpg" alt="">
+            <span>About Me</span>
+          </a>
+          <a class="tile" href="portfolio.html">
+            <img src="images/tile-portfolio.jpg" alt="">
+            <span>Portfolio</span>
+          </a>
+          <a class="tile" href="shop.html">
+            <img src="images/tile-shop.jpg" alt="">
+            <span>Shop</span>
+          </a>
+          <a class="tile" href="#contact">
+            <img src="images/tile-contact.jpg" alt="">
+            <span>Contact</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
       <h2 id="about-title" class="visually-hidden">About Me</h2>
-      <div class="letter">
+      <div class="letter reveal">
         <p class="letter-greet">Dear Reader,</p>
         <p>A little bit about me: I'm an oil painter, based in Texas, and painting is one of my favorite ways to slow down, and bring the ideas in my head to life. I am drawn to soft colors and creating work that feels dreamy and expressive. Every piece I create is a little part of me. I am so happy to be able to share that part with you. Thank you for being here!</p>
         <p class="letter-sign">With so much love,<br>-Liz Miranda</p>
@@ -62,15 +84,18 @@
     </section>
 
     <section class="works" id="portfolio" aria-labelledby="portfolio-title">
-      <div class="wrap">
-        <div class="block-bar">
-          <h2 id="portfolio-title" class="visually-hidden">Portfolio</h2>
-          <a class="see-all" href="portfolio.html">See All</a>
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div>
+            <h2 id="portfolio-title">Portfolio</h2>
+            <p>Tap a painting to see it up close.</p>
+          </div>
+          <a class="btn btn-ghost" href="portfolio.html" data-count="portfolio">See all paintings</a>
         </div>
         <div class="slider-wrap">
-          <button type="button" class="slider-arrow slider-prev" aria-label="Previous paintings">‹</button>
+          <button type="button" class="slider-arrow slider-prev" aria-label="Previous paintings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button>
           <div id="portfolio-grid" class="art-slider" data-show="slider"></div>
-          <button type="button" class="slider-arrow slider-next" aria-label="Next paintings">›</button>
+          <button type="button" class="slider-arrow slider-next" aria-label="Next paintings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
       <noscript>
@@ -79,24 +104,34 @@
     </section>
 
     <section class="works" id="shop" aria-labelledby="shop-title">
-      <div class="wrap">
-        <div class="block-bar">
-          <h2 id="shop-title" class="visually-hidden">Shop</h2>
-          <a class="see-all" href="shop.html">See All</a>
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div>
+            <h2 id="shop-title">Shop</h2>
+            <p>Original paintings, one of each, ready for a wall.</p>
+          </div>
+          <a class="btn btn-ghost" href="shop.html" data-count="shop">See the whole shop</a>
         </div>
         <div id="shop-grid" class="art-grid" data-show="shop-home"></div>
+        <ul class="buyer-notes">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg>Every painting is an original, one of one</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg><span>Shipping, framing and returns: <a href="#faq">read before you buy</a></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6.5 10.5h11v9h-11zM8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg>Checkout on PayPal</li>
+        </ul>
       </div>
     </section>
 
     <!-- Edit the questions and answers in this section. They are placeholders. -->
     <section class="faq" id="faq" aria-labelledby="faq-title">
-      <div class="wrap">
-        <h2 id="faq-title" class="visually-hidden">Questions</h2>
+      <div class="wrap reveal">
+        <div class="faq-head">
+          <h2 id="faq-title">Before you buy</h2>
+          <p>Shipping, framing, care and returns</p>
+        </div>
         <div class="faq-grid">
           <div class="faq-col">
             <article>
               <h3>Shipping</h3>
-              <p class="faq-sub">Frequently Asked Questions.</p>
               <p>Paintings ship from Texas, packed for the trip. Replace this with your timeline and rates.</p>
             </article>
             <article>
@@ -124,24 +159,26 @@
             </article>
           </div>
         </div>
+        <div class="faq-actions">
+          <a class="btn btn-ghost" href="mailto:blank@email.com?subject=A%20question%20for%20Liz">Ask Liz a question</a>
         </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer" id="contact">
-    <div class="wrap footer-grid">
+    <div class="wrap footer-grid reveal">
       <p class="footer-name">Liz<br>Miranda</p>
       <p class="footer-start">
-        <span class="type-text">Type Text</span>
-        <a class="to-start" href="#top">To Start</a>
+        <a class="btn btn-ghost" href="#top">Back to top</a>
       </p>
       <div class="footer-contact">
-        <p>Contact:</p>
+        <p class="footer-label">Contact</p>
         <a href="mailto:blank@email.com">blank@email.com</a>
-        <p class="placeholder">Placeholder — replace this address</p>
+        <p class="placeholder">Placeholder: replace this address</p>
       </div>
       <div class="footer-social">
-        <p>If you'd like to see behind the scenes:</p>
+        <p class="footer-label">Behind the scenes</p>
         <div class="socials">
           <a href="https://example.com" aria-label="Facebook, placeholder link">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.2 8.5h2.3V5.8h-2.3c-2.1 0-3.5 1.4-3.5 3.6v1.8H8.5v2.7h2.2V20h2.8v-6.1h2.3l.3-2.7h-2.6v-1.5c0-.7.3-1.2 1.2-1.2z"/></svg>
@@ -158,20 +195,23 @@
 
   <dialog id="detail" class="detail" aria-labelledby="detail-title">
     <div class="detail-layout">
-      <div class="detail-photo">
+      <div class="detail-photo" id="detail-photo">
         <img id="detail-image" alt="">
+        <div class="wall" id="detail-wall" aria-hidden="true"></div>
+        <button type="button" class="btn btn-ghost wall-toggle" id="detail-wall-toggle" aria-pressed="false" hidden>See it on a wall</button>
         <p id="detail-missing" class="missing" hidden>Image not found. Check the file name in js/artworks.js.</p>
       </div>
       <div class="detail-copy">
-        <button type="button" class="detail-close" id="detail-close" aria-label="Close">×</button>
-        <p class="eyebrow">Painting</p>
+        <button type="button" class="detail-close" id="detail-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <p class="eyebrow" id="detail-eyebrow">Painting</p>
         <h2 id="detail-title"></h2>
+        <p class="detail-proof" id="detail-proof" hidden></p>
         <dl id="detail-facts" class="detail-facts"></dl>
         <p id="detail-description" class="detail-description"></p>
         <div id="detail-buy" class="detail-buy"></div>
         <div class="detail-nav">
-          <button type="button" id="detail-prev">Previous</button>
-          <button type="button" id="detail-next">Next</button>
+          <button type="button" class="btn btn-ghost" id="detail-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>Previous</button>
+          <button type="button" class="btn btn-ghost" id="detail-next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
     </div>

@@ -8,17 +8,24 @@ The pictures in the home tiles, the About background, and the gallery are free-l
 
 The sections follow the layout Liz designed, top to bottom:
 
-1. Header — round mark and the name, then Home, About Me, Portfolio, Shop, Contact.
-2. Home — four tall pictures. About Me and Contact stay on this page. Portfolio opens `portfolio.html`. Shop opens `shop.html`.
+1. Header — round mark and the name, then Home, About Me, Portfolio, Shop, Contact. It stays at the top while you scroll on wider screens.
+2. Home — a short intro line with **Find your painting** and **See the portfolio**, then four tall pictures. About Me and Contact stay on this page. Portfolio opens `portfolio.html`. Shop opens `shop.html`.
 3. About Me — the letter, over a studio picture.
-4. Portfolio — one sideways row of the paintings that have pictures. Each tile shows the title only. The row ends with a **See All** tile. The small **See All** above the row opens the same page.
-5. Shop — eight paintings, four across, with the title and price under each one. **See All** opens the Shop page.
-6. Questions — six short notes. Edit them in `index.html`.
-7. Footer — name, **To Start** (back to the top), contact, and two social icons.
+4. Portfolio — one sideways row of the paintings that have pictures. Each tile shows the title only. The row ends with a **See all** tile. The **See all 12 paintings** link above the row opens the same page, and the number counts itself from `js/artworks.js`.
+5. Shop — eight paintings, four across, with the title and price under each one. **See the whole shop** opens the Shop page. Three short notes sit under it: every painting is an original, where to read about shipping and returns, and that checkout happens on PayPal.
+6. Before you buy — six short notes on shipping, framing, care and returns, with an **Ask Liz a question** button. Edit them in `index.html`.
+7. Footer — name, **Back to top**, contact, and two social icons.
 
-`portfolio.html` is the full Portfolio: every entry in `js/artworks.js`, four across, including the solid black placeholders. Portfolio tiles show the title only. `shop.html` is the full Shop: every painting that has a picture, with its price. The two **See All** links do not go to the same page. The header links and the home tiles use those same two pages.
+`portfolio.html` is the full Portfolio: every entry in `js/artworks.js`, four across, including the solid black placeholders. Portfolio tiles show the title only. `shop.html` is the full Shop: every painting that has a picture, with its price. The two **See all** links do not go to the same page. The header links and the home tiles use those same two pages.
 
-Click a painting to open it. From the Portfolio, the detail shows the title, year, medium, size, and description. From the Shop, it also shows the price and, when you have filled them in, **Buy now** and **Buy framed**.
+Click a painting to open it. From the Portfolio, the detail shows the title, year, medium, size, and description. From the Shop, it also shows how to buy it:
+
+- When a painting has a framed price too, the buyer picks **Unframed** or **Framed** first, and the button shows the total, for example **Get yours, $1,800**.
+- An available original says "One of one. This is the only original."
+- A painting with a price but no PayPal link shows **Ask to buy**, which opens an email.
+- A sold painting says so and offers **Ask about similar work**.
+
+**See it on a wall** draws the painting to scale above an 84 inch sofa, using the `size` field. It understands sizes such as `24 × 36 in` and `60 x 90 cm`.
 
 ## Add a painting
 
@@ -39,7 +46,7 @@ A black tile is an entry with `blank: true` and `image: ""`. The title on those 
 
 `status` is one of:
 
-- `"available"` — shows the price on the Shop. **Buy now** appears on the Shop detail when a PayPal link is set
+- `"available"` — shows the price on the Shop. **Get yours** appears on the Shop detail when a PayPal link is set, and **Ask to buy** when it is not
 - `"sold"` — shows **Sold** on the Shop
 - `"not-for-sale"` — shows **Not for sale** on the Shop
 
@@ -62,11 +69,22 @@ When you want a button on one painting:
 4. Leave the PayPal fields as `""` on paintings that should not have a button.
 5. Buttons only appear when the painting is `"available"`.
 
-`framedPrice` can be set on its own. The Shop detail shows the framed price, and **Buy framed** appears only when that option has a link or a button id.
+`framedPrice` can be set on its own. The Shop detail then offers **Unframed** and **Framed**. Picking **Framed** shows the framed total on the button, and opens PayPal when that option has a link or a button id, or an email when it does not.
 
 Do not put a PayPal password, API secret, or client secret in this file. A payment link is meant to be public. A password is not.
 
-On the Canvas currently has stand-in links containing the word `PLACEHOLDER`, so you can see both buttons. Replace those links before anyone uses them.
+On the Canvas currently has stand-in links containing the word `PLACEHOLDER`, so you can see both finishes. While a link contains that word, the detail shows a warning under the button. Replace those links before anyone uses them.
+
+## Shop details and proof lines
+
+At the top of `js/artworks.js`, `SHOP_INFO` holds the shop email and two short lines:
+
+- `shipping`, for example "Ships from Texas in 5 days. Free in the US."
+- `returns`, for example "Returns within 14 days of delivery."
+
+When both are blank, the detail links to the Before you buy notes instead. Only write what is true.
+
+Each painting can also have a `proof` line, shown right under its title. Use it only for something real, such as "Shown at the Austin Spring Show, 2026" or a short quote from a collector who agreed to it. Leave it out when there is nothing to say. Never make one up.
 
 ## Change the words and the contact links
 
@@ -81,7 +99,7 @@ The round mark is `images/mark.jpg`. The studio picture behind the letter is `im
 
 ## Cloudflare Workers
 
-The live site is the `main` branch, deployed as a static-assets Worker. The project name in Cloudflare is `anas-art`. There is no Worker script. `wrangler.jsonc` points the assets at the repository root, and `.assetsignore` leaves out git, this readme, the Wrangler config, `node_modules`, and the unused Outfit font files.
+The live site is the `main` branch, deployed as a static-assets Worker. The project name in Cloudflare is `anas-art`. There is no Worker script. `wrangler.jsonc` points the assets at the repository root, and `.assetsignore` leaves out git, this readme, the Wrangler config, `node_modules`, and the unused Outfit 300 font file.
 
 In the Workers Builds settings for this repository, use:
 
@@ -138,4 +156,10 @@ Unsplash photos are used under the [Unsplash License](https://unsplash.com/licen
 
 ## Fonts
 
-Cormorant Garamond is included in `fonts/` under the SIL Open Font License. The license text is `fonts/OFL-Cormorant-Garamond.txt`.
+Cormorant Garamond (headings and painting titles) and Outfit (buttons, labels and small text) are included in `fonts/` under the SIL Open Font License. The license texts are `fonts/OFL-Cormorant-Garamond.txt` and `fonts/OFL-Outfit.txt`.
+
+To use one font everywhere, set `--serif` to the same value as `--sans` near the top of `css/styles.css`.
+
+## Link previews
+
+Each page has preview tags for messages and social posts, using `images/share-preview.jpg` (1200 × 630, cropped from the studio picture). Once the site has its own address, change `og:image` in each page to the full address, such as `https://example.com/images/share-preview.jpg`, because some apps only read full addresses.

@@ -39,8 +39,27 @@
    blank                 true draws a solid black tile on the Portfolio page.
                          These tiles are left out of the Shop.
 
+   proof                 Optional. One true line that shows the painting is
+                         wanted, shown right under its title. For example a
+                         real show it hung in, or a real collector's words
+                         with their permission. Leave "" when there is none.
+                         Never write a review that nobody gave.
+
    Do not put a PayPal password or secret key in this file.
 */
+
+/* Shop details shown beside every Buy button.
+   Fill these in so buyers know the whole cost and the terms before they pay.
+   While they are "", the painting page points to the Before you buy questions. */
+window.SHOP_INFO = {
+  // Where "Ask about this painting" emails go. Placeholder: replace it.
+  email: "blank@email.com",
+  // One sentence: where it ships from, how soon, and what shipping costs.
+  shipping: "",
+  // One sentence: the return terms.
+  returns: ""
+};
+
 window.ARTWORKS = [
   {
     id: "olive-leaves",

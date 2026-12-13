@@ -4,20 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shop · Liz Miranda</title>
-  <meta name="description" content="Shop original oil paintings by Liz Miranda. Prices are on each piece, and Buy buttons appear when a PayPal link is set.">
+  <meta name="description" content="Original oil paintings by Liz Miranda, each one of a kind, with the price on every piece.">
   <meta name="author" content="Liz Miranda">
   <meta name="theme-color" content="#d4a39a">
   <meta name="robots" content="index, follow">
+  <!-- Link previews (texts, Facebook, X). Once the site has its address,
+       put the full https:// address in og:url and in front of the og:image path. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Liz Miranda">
+  <meta property="og:title" content="Shop original oil paintings · Liz Miranda">
+  <meta property="og:description" content="Original oil paintings by Liz Miranda, each one of a kind, with the price on every piece.">
+  <meta property="og:image" content="images/share-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An oil painter at work at an easel outdoors">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
+  <script>document.documentElement.classList.add("js");</script>
+</head><body>
   <a class="skip" href="#home">Skip to content</a>
 
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
-        <img src="images/mark.jpg" alt="" width="46" height="46">
+        <img src="images/mark.jpg" alt="" width="40" height="40">
         <span>Liz Miranda</span>
       </a>
       <nav aria-label="Sections">
@@ -25,7 +37,7 @@
         <a href="index.html#about">About Me</a>
         <a href="portfolio.html">Portfolio</a>
         <a href="shop.html" aria-current="page">Shop</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -33,7 +45,15 @@
   <main id="home">
     <section class="works page-works" aria-labelledby="page-title">
       <div class="wrap">
-        <h1 id="page-title" class="page-title">Shop</h1>
+        <div class="page-head reveal">
+          <h1 id="page-title" class="page-title">Shop</h1>
+          <p>Original oil paintings, one of each. Tap a painting for its size, the framing choice and how to buy it.</p>
+        <ul class="buyer-notes">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg>Every painting is an original, one of one</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg><span>Shipping, framing and returns: <a href="index.html#faq">read before you buy</a></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6.5 10.5h11v9h-11zM8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg>Checkout on PayPal</li>
+        </ul>
+        </div>
         <div id="shop-grid" class="art-grid" data-show="shop"></div>
       </div>
       <noscript>
@@ -43,19 +63,18 @@
   </main>
 
   <footer class="site-footer" id="contact">
-    <div class="wrap footer-grid">
+    <div class="wrap footer-grid reveal">
       <p class="footer-name">Liz<br>Miranda</p>
       <p class="footer-start">
-        <span class="type-text">Type Text</span>
-        <a class="to-start" href="#top">To Start</a>
+        <a class="btn btn-ghost" href="#top">Back to top</a>
       </p>
       <div class="footer-contact">
-        <p>Contact:</p>
+        <p class="footer-label">Contact</p>
         <a href="mailto:blank@email.com">blank@email.com</a>
-        <p class="placeholder">Placeholder — replace this address</p>
+        <p class="placeholder">Placeholder: replace this address</p>
       </div>
       <div class="footer-social">
-        <p>If you'd like to see behind the scenes:</p>
+        <p class="footer-label">Behind the scenes</p>
         <div class="socials">
           <a href="https://example.com" aria-label="Facebook, placeholder link">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.2 8.5h2.3V5.8h-2.3c-2.1 0-3.5 1.4-3.5 3.6v1.8H8.5v2.7h2.2V20h2.8v-6.1h2.3l.3-2.7h-2.6v-1.5c0-.7.3-1.2 1.2-1.2z"/></svg>
@@ -72,20 +91,23 @@
 
   <dialog id="detail" class="detail" aria-labelledby="detail-title">
     <div class="detail-layout">
-      <div class="detail-photo">
+      <div class="detail-photo" id="detail-photo">
         <img id="detail-image" alt="">
+        <div class="wall" id="detail-wall" aria-hidden="true"></div>
+        <button type="button" class="btn btn-ghost wall-toggle" id="detail-wall-toggle" aria-pressed="false" hidden>See it on a wall</button>
         <p id="detail-missing" class="missing" hidden>Image not found. Check the file name in js/artworks.js.</p>
       </div>
       <div class="detail-copy">
-        <button type="button" class="detail-close" id="detail-close" aria-label="Close">×</button>
-        <p class="eyebrow">Painting</p>
+        <button type="button" class="detail-close" id="detail-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <p class="eyebrow" id="detail-eyebrow">Painting</p>
         <h2 id="detail-title"></h2>
+        <p class="detail-proof" id="detail-proof" hidden></p>
         <dl id="detail-facts" class="detail-facts"></dl>
         <p id="detail-description" class="detail-description"></p>
         <div id="detail-buy" class="detail-buy"></div>
         <div class="detail-nav">
-          <button type="button" id="detail-prev">Previous</button>
-          <button type="button" id="detail-next">Next</button>
+          <button type="button" class="btn btn-ghost" id="detail-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>Previous</button>
+          <button type="button" class="btn btn-ghost" id="detail-next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
     </div>

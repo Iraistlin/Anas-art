@@ -13,8 +13,5 @@ wrangler.jsonc
 wrangler.toml
 .DS_Store
 
-# Outfit shipped with an earlier draft and is not used by this page.
+# Only Outfit 400 and 500 are used by the page.
 fonts/outfit-latin-300-normal.woff2
-fonts/outfit-latin-400-normal.woff2
-fonts/outfit-latin-500-normal.woff2
-fonts/OFL-Outfit.txt
