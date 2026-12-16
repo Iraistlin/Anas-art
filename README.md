@@ -90,6 +90,18 @@ Every painting uses the same rule, so the same size and surface always get the s
 
 Start low and raise about 10% after a strong year. Avoid sales and markdowns, since lowering a price is harder on trust than raising one.
 
+## Shipping
+
+US shipping is a flat charge added at checkout, set by the painting's size (Zach, Dec 15, 2026):
+
+| Size | Shipping |
+|---|---|
+| Up to 16 × 20 | $15 |
+| Up to 30 inches on a side | $25 |
+| Over 30 inches on a side | $50 |
+
+Each Stripe Payment Link asks for the billing address, a US shipping address and a phone number, and carries the shipping charge for that painting's size.
+
 ## Shop details and proof lines
 
 At the top of `js/artworks.js`, `SHOP_INFO` holds the shop email and two short lines:

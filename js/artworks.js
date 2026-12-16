@@ -58,7 +58,7 @@ window.SHOP_INFO = {
   // Where "Ask about this painting" emails go.
   email: "analizettbm@gmail.com",
   // One sentence: where it ships from, how soon, and what shipping costs.
-  shipping: "",
+  shipping: "Ships from Texas to US addresses. Shipping is added at checkout: $15 up to 16 × 20, $25 up to 30 inches on a side, $50 for anything larger.",
   // One sentence: the return terms.
   returns: ""
 };
