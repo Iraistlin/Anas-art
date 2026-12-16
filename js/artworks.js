@@ -28,13 +28,9 @@
    price                 Shop only. What to show when status is
                          "available", for example "$1,200". Use "" to
                          show "Price on request".
-   framedPrice           Optional. Shown on the Shop detail when the
-                         painting is available. Leave "" to hide it.
    paypalLink            A PayPal payment link. When this is filled in,
                          a Buy now button appears on that painting.
    paypalButtonId        Hosted button id, if you have an id instead of a link.
-   framedPaypalLink      Same as paypalLink, for the framed price.
-   framedPaypalButtonId  Hosted button id for the framed price.
    shopHome              true puts the piece in the eight on the homepage Shop.
    blank                 true draws a solid black tile on the Portfolio page.
                          These tiles are left out of the Shop.
@@ -70,14 +66,11 @@ window.ARTWORKS = [
     size: "16 × 24 in",
     status: "available",
     price: "$480",
-    framedPrice: "",
     image: "images/olive-leaves.svg",
     featured: false,
     description: "A sample print. Replace this file with a photograph of the painting.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   },
   {
     id: "vase-study",
@@ -88,14 +81,11 @@ window.ARTWORKS = [
     size: "16 × 24 in",
     status: "available",
     price: "$520",
-    framedPrice: "",
     image: "images/vase-study.svg",
     featured: false,
     description: "A sample print. Replace this file with a photograph of the painting.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   },
   {
     id: "leaf-sprig",
@@ -106,14 +96,11 @@ window.ARTWORKS = [
     size: "16 × 24 in",
     status: "sold",
     price: "",
-    framedPrice: "",
     image: "images/leaf-sprig.svg",
     featured: false,
     description: "A sample print. This one is marked sold.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   },
   {
     id: "leaf-sprig-two",
@@ -124,14 +111,11 @@ window.ARTWORKS = [
     size: "16 × 24 in",
     status: "available",
     price: "$440",
-    framedPrice: "",
     image: "images/leaf-sprig-two.svg",
     featured: false,
     description: "A sample print. Replace this file with a photograph of the painting.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   },
   {
     id: "garden-terrace",
@@ -142,14 +126,11 @@ window.ARTWORKS = [
     size: "24 × 36 in",
     status: "available",
     price: "$1,600",
-    framedPrice: "",
     image: "images/garden-terrace.jpg",
     featured: false,
     description: "A sample photograph. Replace it with the painting.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   },
   {
     id: "on-the-canvas",
@@ -160,14 +141,11 @@ window.ARTWORKS = [
     size: "30 × 40 in",
     status: "available",
     price: "$1,800",
-    framedPrice: "$2,250",
     image: "images/on-the-canvas.jpg",
     featured: false,
     description: "A sample photograph. The PayPal links below are stand-ins.",
     paypalLink: "https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=PLACEHOLDER",
     paypalButtonId: "",
-    framedPaypalLink: "https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=PLACEHOLDER-FRAMED",
-    framedPaypalButtonId: ""
   },
   {
     id: "red-rose",
@@ -178,14 +156,11 @@ window.ARTWORKS = [
     size: "20 × 24 in",
     status: "available",
     price: "$860",
-    framedPrice: "",
     image: "images/red-rose.jpg",
     featured: false,
     description: "A sample photograph. Replace it with the painting.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   },
   {
     id: "open-sky",
@@ -195,14 +170,11 @@ window.ARTWORKS = [
     size: "18 × 24 in",
     status: "available",
     price: "$720",
-    framedPrice: "",
     image: "images/open-sky.jpg",
     featured: false,
     description: "A sample photograph. Replace it with the painting.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   },
   {
     id: "paint-water",
@@ -213,14 +185,11 @@ window.ARTWORKS = [
     size: "24 × 30 in",
     status: "available",
     price: "$1,100",
-    framedPrice: "",
     image: "images/paint-water.jpg",
     featured: false,
     description: "A sample photograph. Replace it with the painting.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   },
   {
     id: "mona-lisa",
@@ -230,14 +199,11 @@ window.ARTWORKS = [
     size: "21 × 30 in",
     status: "not-for-sale",
     price: "",
-    framedPrice: "",
     image: "images/mona-lisa.jpg",
     featured: false,
     description: "Leonardo da Vinci. Public domain, from Wikimedia Commons. A stand-in for the gallery, not a painting for sale.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   },
   {
     id: "autumn-still",
@@ -247,14 +213,11 @@ window.ARTWORKS = [
     size: "16 × 20 in",
     status: "available",
     price: "$640",
-    framedPrice: "",
     image: "images/autumn-still.svg",
     featured: false,
     description: "A sample still life. Replace this file with a photograph of the painting.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   },
   {
     id: "teal-wash",
@@ -264,14 +227,11 @@ window.ARTWORKS = [
     size: "16 × 20 in",
     status: "available",
     price: "$540",
-    framedPrice: "",
     image: "images/teal-wash.jpg",
     featured: false,
     description: "A sample photograph. Replace it with the painting.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   },
   {
     id: "coming-1",
@@ -281,15 +241,12 @@ window.ARTWORKS = [
     size: "",
     status: "not-for-sale",
     price: "",
-    framedPrice: "",
     image: "",
     blank: true,
     featured: false,
     description: "A blank Portfolio tile. Add a picture, title, and price here, then set blank to false.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   },
   {
     id: "coming-2",
@@ -299,15 +256,12 @@ window.ARTWORKS = [
     size: "",
     status: "not-for-sale",
     price: "",
-    framedPrice: "",
     image: "",
     blank: true,
     featured: false,
     description: "A blank Portfolio tile. Add a picture, title, and price here, then set blank to false.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   },
   {
     id: "coming-3",
@@ -317,15 +271,12 @@ window.ARTWORKS = [
     size: "",
     status: "not-for-sale",
     price: "",
-    framedPrice: "",
     image: "",
     blank: true,
     featured: false,
     description: "A blank Portfolio tile. Add a picture, title, and price here, then set blank to false.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   },
   {
     id: "coming-4",
@@ -335,14 +286,11 @@ window.ARTWORKS = [
     size: "",
     status: "not-for-sale",
     price: "",
-    framedPrice: "",
     image: "",
     blank: true,
     featured: false,
     description: "A blank Portfolio tile. Add a picture, title, and price here, then set blank to false.",
     paypalLink: "",
     paypalButtonId: "",
-    framedPaypalLink: "",
-    framedPaypalButtonId: ""
   }
 ];

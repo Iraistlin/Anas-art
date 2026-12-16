@@ -9,18 +9,18 @@ The pictures in the home tiles, the About background, and the gallery are free-l
 The sections follow the layout Liz designed, top to bottom:
 
 1. Header — round mark and the name, then Home, About Me, Portfolio, Shop, Contact. It stays at the top while you scroll on wider screens.
-2. Home — a short intro line with **Find your painting** and **See the portfolio**, then four tall pictures. About Me and Contact stay on this page. Portfolio opens `portfolio.html`. Shop opens `shop.html`.
-3. About Me — the letter, over a studio picture.
+2. About Me — the Dear Reader letter, over a studio picture. It is the first thing under the header.
+3. Home — a short intro line with **Find your painting** and **See the portfolio**, then four tall pictures. About Me and Contact stay on this page. Portfolio opens `portfolio.html`. Shop opens `shop.html`.
 4. Portfolio — one sideways row of the paintings that have pictures. Each tile shows the title only. The row ends with a **See all** tile. The **See all 12 paintings** link above the row opens the same page, and the number counts itself from `js/artworks.js`.
 5. Shop — eight paintings, four across, with the title and price under each one. **See the whole shop** opens the Shop page. Three short notes sit under it: every painting is an original, where to read about shipping and returns, and that checkout happens on PayPal.
-6. Before you buy — six short notes on shipping, framing, care and returns, with an **Ask Liz a question** button. Edit them in `index.html`.
+6. Before you buy — four short notes on shipping, care, drying and returns, with an **Ask Liz a question** button. Edit them in `index.html`.
 7. Footer — name, **Back to top**, contact, and two social icons.
 
 `portfolio.html` is the full Portfolio: every entry in `js/artworks.js`, four across, including the solid black placeholders. Portfolio tiles show the title only. `shop.html` is the full Shop: every painting that has a picture, with its price. The two **See all** links do not go to the same page. The header links and the home tiles use those same two pages.
 
 Click a painting to open it. From the Portfolio, the detail shows the title, year, medium, size, and description. From the Shop, it also shows how to buy it:
 
-- When a painting has a framed price too, the buyer picks **Unframed** or **Framed** first, and the button shows the total, for example **Get yours, $1,800**.
+- An available painting with a PayPal link shows its price on the button, for example **Get yours, $1,800**.
 - An available original says "One of one. This is the only original."
 - A painting with a price but no PayPal link shows **Ask to buy**, which opens an email.
 - A sold painting says so and offers **Ask about similar work**.
@@ -65,11 +65,8 @@ When you want a button on one painting:
 1. In PayPal, create a payment link or a hosted Buy Now button for that painting.
 2. Paste the link into `paypalLink` for that entry.
    Or, if PayPal gave you a hosted button id instead of a link, paste the id into `paypalButtonId`.
-3. For a framed price, set `framedPrice` (for example `"$2,250"`) and paste a second link into `framedPaypalLink`, or a hosted button id into `framedPaypalButtonId`.
-4. Leave the PayPal fields as `""` on paintings that should not have a button.
-5. Buttons only appear when the painting is `"available"`.
-
-`framedPrice` can be set on its own. The Shop detail then offers **Unframed** and **Framed**. Picking **Framed** shows the framed total on the button, and opens PayPal when that option has a link or a button id, or an email when it does not.
+3. Leave the PayPal fields as `""` on paintings that should not have a button.
+4. Buttons only appear when the painting is `"available"`.
 
 Do not put a PayPal password, API secret, or client secret in this file. A payment link is meant to be public. A password is not.
 

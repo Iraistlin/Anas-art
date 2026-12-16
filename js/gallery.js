@@ -109,14 +109,11 @@
         size: text(work && work.size),
         status: normalizeStatus(work && work.status),
         price: text(work && work.price),
-        framedPrice: text(work && work.framedPrice),
         image: imageSrc(work && work.image),
         description: text(work && work.description),
         proof: text(work && work.proof),
         paypalLink: text(work && work.paypalLink),
         paypalButtonId: text(work && work.paypalButtonId),
-        framedPaypalLink: text(work && work.framedPaypalLink),
-        framedPaypalButtonId: text(work && work.framedPaypalButtonId),
         home: Boolean(work && work.home),
         shopHome: Boolean(work && work.shopHome),
         blank: Boolean(work && work.blank) || !text(work && work.image)
@@ -345,15 +342,12 @@
     setHash("#painting-" + work.id);
   }
 
-  // One entry per finish the painting can be bought in, each with one price.
+  // One entry per way the painting can be bought, each with one price.
+  // Today that is the original alone. The chooser in renderBuy appears
+  // only if this ever returns more than one entry.
   function buyOptions(work) {
-    if (work.status !== "available") return [];
-    var list = [];
-    var plain = buyOffer(work.paypalLink, work.paypalButtonId, work.status);
-    var framed = buyOffer(work.framedPaypalLink, work.framedPaypalButtonId, work.status);
-    if (work.price) list.push({ key: "unframed", name: work.framedPrice ? "Unframed" : "Original", price: formatPrice(work.price), offer: plain });
-    if (work.framedPrice) list.push({ key: "framed", name: "Framed", price: formatPrice(work.framedPrice), offer: framed });
-    return list;
+    if (work.status !== "available" || !work.price) return [];
+    return [{ key: "original", name: "Original", price: formatPrice(work.price), offer: buyOffer(work.paypalLink, work.paypalButtonId, work.status) }];
   }
 
   function renderBuy(work, options) {
@@ -465,7 +459,7 @@
       p.textContent = [shipping, returns].filter(Boolean).join(" ");
       return p;
     }
-    p.append("Shipping, framing and returns are under ");
+    p.append("Shipping and returns are under ");
     var a = document.createElement("a");
     a.href = "index.html#faq";
     a.textContent = "Before you buy";
