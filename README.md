@@ -69,6 +69,27 @@ Do not put a password, API secret, or client secret in this file. A payment link
 
 On the Canvas currently has a stand-in PayPal link containing the word `PLACEHOLDER`. While a link contains that word, the detail shows a warning under the button. Replace it before anyone uses it.
 
+## Pricing
+
+Every painting uses the same rule, so the same size and surface always get the same price:
+
+1. Add the height and width in inches, then multiply by 7.5.
+2. On stretched canvas, add 10%. Canvas panel uses the base price.
+3. Round down to the nearest dollar amount ending in 5. This keeps prices just under round numbers, so $300 becomes $295.
+
+| Size | Panel | Stretched canvas |
+|---|---|---|
+| 8 × 10 in | $135 | $145 |
+| 16 × 20 in | $265 | $295 |
+| 16 × 24 in | $295 | $325 |
+| 18 × 24 in | $315 | $345 |
+| 20 × 24 in | $325 | $355 |
+| 24 × 30 in | $405 | $445 |
+| 24 × 36 in | $445 | $495 |
+| 30 × 40 in | $525 | $575 |
+
+Start low and raise about 10% after a strong year. Avoid sales and markdowns, since lowering a price is harder on trust than raising one.
+
 ## Shop details and proof lines
 
 At the top of `js/artworks.js`, `SHOP_INFO` holds the shop email and two short lines:
