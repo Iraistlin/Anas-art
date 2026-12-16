@@ -4,9 +4,11 @@
   //   Root directory: /
   //   Build command: (leave blank)
   //   Deploy command: npx wrangler deploy
+  //   Branch builds run "npx wrangler preview", which needs the previews block.
   "name": "anas-art",
   "compatibility_date": "2026-10-21",
   "assets": {
     "directory": "./"
-  }
+  },
+  "previews": {}
 }
