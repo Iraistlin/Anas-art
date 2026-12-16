@@ -66,9 +66,7 @@
   });
 
   dialog.addEventListener("keydown", function (event) {
-    // Arrow keys move between paintings, except inside the finish choice,
-    // where they move between the options.
-    if (event.target && event.target.closest && event.target.closest(".options")) return;
+    // Arrow keys move between paintings.
     if (event.key === "ArrowRight") {
       event.preventDefault();
       step(1);
@@ -112,6 +110,7 @@
         image: imageSrc(work && work.image),
         description: text(work && work.description),
         proof: text(work && work.proof),
+        checkoutLink: text(work && work.checkoutLink),
         paypalLink: text(work && work.paypalLink),
         paypalButtonId: text(work && work.paypalButtonId),
         home: Boolean(work && work.home),
@@ -313,13 +312,11 @@
     }
     document.getElementById("detail-description").textContent = work.description;
 
-    var options = selling ? buyOptions(work) : [];
     var facts = document.getElementById("detail-facts");
     facts.replaceChildren();
     var rows = [];
     // The price comes first, large, and needs no "Price" label to read as one.
-    // When there is a finish to choose, the choice shows the prices instead.
-    if (selling && options.length < 2) rows.push(["Price", priceLabel(work), true]);
+    if (selling) rows.push(["Price", priceLabel(work), true]);
     rows.push(["Year", work.year], ["Medium", work.medium], ["Size", work.size]);
     rows.forEach(function (row) {
       if (!row[1]) return;
@@ -336,21 +333,13 @@
       facts.appendChild(wrap);
     });
 
-    renderBuy(work, options);
+    renderBuy(work);
 
     if (!dialog.open) dialog.showModal();
     setHash("#painting-" + work.id);
   }
 
-  // One entry per way the painting can be bought, each with one price.
-  // Today that is the original alone. The chooser in renderBuy appears
-  // only if this ever returns more than one entry.
-  function buyOptions(work) {
-    if (work.status !== "available" || !work.price) return [];
-    return [{ key: "original", name: "Original", price: formatPrice(work.price), offer: buyOffer(work.paypalLink, work.paypalButtonId, work.status) }];
-  }
-
-  function renderBuy(work, options) {
+  function renderBuy(work) {
     var buy = document.getElementById("detail-buy");
     buy.replaceChildren();
     if (!selling) return;
@@ -367,86 +356,51 @@
     scarcity.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg><span>One of one. This is the only original.</span>';
     buy.appendChild(scarcity);
 
-    if (!options.length) {
+    if (!work.price) {
       buy.appendChild(row(askLink(work, "Ask about this painting", "btn-primary")));
       buy.appendChild(infoNote());
       return;
     }
 
-    // Smart default: start on the first finish that can actually be bought.
-    var chosen = options.find(function (option) { return option.offer; }) || options[0];
-
-    if (options.length > 1) {
-      var steps = document.createElement("ol");
-      steps.className = "steps";
-      steps.innerHTML = '<li data-step="1" aria-current="step">Choose a finish</li><li data-step="2">Pay on PayPal</li>';
-      buy.appendChild(steps);
-
-      var set = document.createElement("fieldset");
-      set.className = "options";
-      var legend = document.createElement("legend");
-      legend.className = "visually-hidden";
-      legend.textContent = "Choose a finish";
-      set.appendChild(legend);
-      options.forEach(function (option) {
-        var label = document.createElement("label");
-        label.className = "option";
-        var input = document.createElement("input");
-        input.type = "radio";
-        input.name = "finish";
-        input.value = option.key;
-        input.checked = option === chosen;
-        var name = document.createElement("span");
-        name.className = "option-name";
-        name.textContent = option.name;
-        var price = document.createElement("span");
-        price.className = "option-price";
-        price.textContent = option.price;
-        label.append(input, name, price);
-        label.classList.toggle("is-checked", input.checked);
-        input.addEventListener("change", function () {
-          chosen = option;
-          set.querySelectorAll(".option").forEach(function (el) {
-            el.classList.toggle("is-checked", el.querySelector("input").checked);
-          });
-          updateAction();
-        });
-        set.appendChild(label);
-      });
-      buy.appendChild(set);
-    }
-
-    var actionRow = document.createElement("div");
-    actionRow.className = "buy-row";
-    buy.appendChild(actionRow);
+    var price = formatPrice(work.price);
+    var checkout = linkOffer(work.checkoutLink);
+    var paypal = buyOffer(work.paypalLink, work.paypalButtonId);
+    var actions = document.createElement("div");
+    actions.className = "buy-row";
     var payNote = document.createElement("p");
     payNote.className = "buy-note";
+
+    if (checkout) {
+      actions.appendChild(payButton(checkout.url, "Get yours, " + price, "btn-primary"));
+      if (paypal) actions.appendChild(payButton(paypal.url, "Pay with PayPal", "btn-ghost"));
+      payNote.textContent = paypal
+        ? "Card, Apple Pay, Google Pay or Cash App, or pay with PayPal. Each opens a secure checkout in a new tab."
+        : "Card, Apple Pay, Google Pay or Cash App. Opens a secure checkout in a new tab.";
+    } else if (paypal) {
+      actions.appendChild(payButton(paypal.url, "Get yours, " + price, "btn-primary"));
+      payNote.textContent = "Opens PayPal in a new tab to pay.";
+    } else {
+      payNote.textContent = "Online checkout for this painting opens soon.";
+    }
+
+    if ((checkout && checkout.placeholder) || (paypal && paypal.placeholder)) {
+      payNote.classList.add("is-warning");
+      payNote.textContent = "Placeholder link. Replace the checkout links in artworks.js before sharing these buttons.";
+    }
+
+    if (actions.childNodes.length) buy.appendChild(actions);
     buy.appendChild(payNote);
     buy.appendChild(infoNote());
+  }
 
-    function updateAction() {
-      actionRow.replaceChildren();
-      payNote.classList.remove("is-warning");
-      if (chosen.offer) {
-        var link = document.createElement("a");
-        link.className = "btn btn-primary";
-        link.href = chosen.offer.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Get yours, " + chosen.price;
-        actionRow.appendChild(link);
-        if (chosen.offer.placeholder) {
-          payNote.classList.add("is-warning");
-          payNote.textContent = "Placeholder link. Replace the PayPal fields before sharing these buttons.";
-        } else {
-          payNote.textContent = "Opens PayPal in a new tab to pay.";
-        }
-      } else {
-        actionRow.appendChild(askLink(work, "Ask to buy, " + chosen.price, "btn-primary"));
-        payNote.textContent = "Online checkout isn't set up for this finish yet, so this opens an email to Liz.";
-      }
-    }
-    updateAction();
+  function payButton(url, label, style) {
+    var link = document.createElement("a");
+    link.className = "btn " + style;
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = label;
+    return link;
   }
 
   // Shipping and returns, from SHOP_INFO in artworks.js when it is filled in.
@@ -579,8 +533,14 @@
     openById(decodeURIComponent(hash.slice("#painting-".length)));
   }
 
-  function buyOffer(link, buttonId, status) {
-    if (status !== "available") return null;
+  // A checkout page link, such as a Stripe Payment Link.
+  function linkOffer(link) {
+    var url = httpUrl(link);
+    if (!url) return null;
+    return { url: url, placeholder: /placeholder/i.test(link) };
+  }
+
+  function buyOffer(link, buttonId) {
     var placeholder = /placeholder/i.test(link) || /placeholder/i.test(buttonId);
     var url = httpUrl(link);
     if (!url && buttonId && !/placeholder/i.test(buttonId)) url = hosted(buttonId);

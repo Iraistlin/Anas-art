@@ -20,7 +20,7 @@
    The Portfolio is a showcase: tiles show the title only, and the
    detail opened from a Portfolio tile has no price and no Buy buttons.
    shop.html shows every piece that has a picture, with its price.
-   Buy buttons stay on the Shop detail, and only when a PayPal link is set.
+   Buy buttons stay on the Shop detail, and only when a checkout link is set.
 
    To replace a black tile, fill in image, title, and price, then set blank to false.
 
@@ -28,8 +28,14 @@
    price                 Shop only. What to show when status is
                          "available", for example "$1,200". Use "" to
                          show "Price on request".
-   paypalLink            A PayPal payment link. When this is filled in,
-                         a Buy now button appears on that painting.
+   checkoutLink          A checkout page link for this painting, such as a
+                         Stripe Payment Link (https://buy.stripe.com/...).
+                         Buyers pay there by card, Apple Pay, Google Pay or
+                         Cash App, whichever the account has turned on.
+                         When it is filled in, Get yours appears.
+   paypalLink            A PayPal payment link. With a checkout link, it shows
+                         as a second button, Pay with PayPal. Alone, it is
+                         the Get yours button.
    paypalButtonId        Hosted button id, if you have an id instead of a link.
    shopHome              true puts the piece in the eight on the homepage Shop.
    blank                 true draws a solid black tile on the Portfolio page.
@@ -41,15 +47,16 @@
                          with their permission. Leave "" when there is none.
                          Never write a review that nobody gave.
 
-   Do not put a PayPal password or secret key in this file.
+   Do not put a password or secret key in this file. Payment links are
+   meant to be public. Passwords and secret keys are not.
 */
 
 /* Shop details shown beside every Buy button.
    Fill these in so buyers know the whole cost and the terms before they pay.
    While they are "", the painting page points to the Before you buy questions. */
 window.SHOP_INFO = {
-  // Where "Ask about this painting" emails go. Placeholder: replace it.
-  email: "blank@email.com",
+  // Where "Ask about this painting" emails go.
+  email: "analizettbm@gmail.com",
   // One sentence: where it ships from, how soon, and what shipping costs.
   shipping: "",
   // One sentence: the return terms.
@@ -69,6 +76,7 @@ window.ARTWORKS = [
     image: "images/olive-leaves.svg",
     featured: false,
     description: "A sample print. Replace this file with a photograph of the painting.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   },
@@ -84,6 +92,7 @@ window.ARTWORKS = [
     image: "images/vase-study.svg",
     featured: false,
     description: "A sample print. Replace this file with a photograph of the painting.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   },
@@ -99,6 +108,7 @@ window.ARTWORKS = [
     image: "images/leaf-sprig.svg",
     featured: false,
     description: "A sample print. This one is marked sold.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   },
@@ -114,6 +124,7 @@ window.ARTWORKS = [
     image: "images/leaf-sprig-two.svg",
     featured: false,
     description: "A sample print. Replace this file with a photograph of the painting.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   },
@@ -129,6 +140,7 @@ window.ARTWORKS = [
     image: "images/garden-terrace.jpg",
     featured: false,
     description: "A sample photograph. Replace it with the painting.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   },
@@ -144,6 +156,7 @@ window.ARTWORKS = [
     image: "images/on-the-canvas.jpg",
     featured: false,
     description: "A sample photograph. The PayPal links below are stand-ins.",
+    checkoutLink: "",
     paypalLink: "https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=PLACEHOLDER",
     paypalButtonId: "",
   },
@@ -159,6 +172,7 @@ window.ARTWORKS = [
     image: "images/red-rose.jpg",
     featured: false,
     description: "A sample photograph. Replace it with the painting.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   },
@@ -173,6 +187,7 @@ window.ARTWORKS = [
     image: "images/open-sky.jpg",
     featured: false,
     description: "A sample photograph. Replace it with the painting.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   },
@@ -188,6 +203,7 @@ window.ARTWORKS = [
     image: "images/paint-water.jpg",
     featured: false,
     description: "A sample photograph. Replace it with the painting.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   },
@@ -202,6 +218,7 @@ window.ARTWORKS = [
     image: "images/mona-lisa.jpg",
     featured: false,
     description: "Leonardo da Vinci. Public domain, from Wikimedia Commons. A stand-in for the gallery, not a painting for sale.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   },
@@ -216,6 +233,7 @@ window.ARTWORKS = [
     image: "images/autumn-still.svg",
     featured: false,
     description: "A sample still life. Replace this file with a photograph of the painting.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   },
@@ -230,6 +248,7 @@ window.ARTWORKS = [
     image: "images/teal-wash.jpg",
     featured: false,
     description: "A sample photograph. Replace it with the painting.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   },
@@ -245,6 +264,7 @@ window.ARTWORKS = [
     blank: true,
     featured: false,
     description: "A blank Portfolio tile. Add a picture, title, and price here, then set blank to false.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   },
@@ -260,6 +280,7 @@ window.ARTWORKS = [
     blank: true,
     featured: false,
     description: "A blank Portfolio tile. Add a picture, title, and price here, then set blank to false.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   },
@@ -275,6 +296,7 @@ window.ARTWORKS = [
     blank: true,
     featured: false,
     description: "A blank Portfolio tile. Add a picture, title, and price here, then set blank to false.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   },
@@ -290,6 +312,7 @@ window.ARTWORKS = [
     blank: true,
     featured: false,
     description: "A blank Portfolio tile. Add a picture, title, and price here, then set blank to false.",
+    checkoutLink: "",
     paypalLink: "",
     paypalButtonId: "",
   }

@@ -2,7 +2,7 @@
 
 A portfolio for Liz Miranda, an oil painter in Texas. It is plain HTML, CSS, and a little JavaScript. There is no build step. Paths are relative, so the pages work when you open `index.html` on your computer and when Cloudflare serves the repository root.
 
-The pictures in the home tiles, the About background, and the gallery are free-license samples, listed under Sample pictures. Swap the gallery files for photographs of the real paintings and edit `js/artworks.js`. The questions, the email, and the social links are still placeholders.
+The pictures in the home tiles, the About background, and the gallery are free-license samples, listed under Sample pictures. Swap the gallery files for photographs of the real paintings and edit `js/artworks.js`. The questions and the social links are still placeholders.
 
 ## What is on the page
 
@@ -12,7 +12,7 @@ The sections follow the layout Liz designed, top to bottom:
 2. About Me — the Dear Reader letter, over a studio picture. It is the first thing under the header.
 3. Home — a short intro line with **Find your painting** and **See the portfolio**, then four tall pictures. About Me and Contact stay on this page. Portfolio opens `portfolio.html`. Shop opens `shop.html`.
 4. Portfolio — one sideways row of the paintings that have pictures. Each tile shows the title only. The row ends with a **See all** tile. The **See all 12 paintings** link above the row opens the same page, and the number counts itself from `js/artworks.js`.
-5. Shop — eight paintings, four across, with the title and price under each one. **See the whole shop** opens the Shop page. Three short notes sit under it: every painting is an original, where to read about shipping and returns, and that checkout happens on PayPal.
+5. Shop — eight paintings, four across, with the title and price under each one. **See the whole shop** opens the Shop page. Three short notes sit under it: every painting is an original, where to read about shipping and returns, and the ways to pay: card, Apple Pay, Google Pay, Cash App or PayPal.
 6. Before you buy — four short notes on shipping, care, drying and returns, with an **Ask Liz a question** button. Edit them in `index.html`.
 7. Footer — name, **Back to top**, contact, and two social icons.
 
@@ -20,9 +20,9 @@ The sections follow the layout Liz designed, top to bottom:
 
 Click a painting to open it. From the Portfolio, the detail shows the title, year, medium, size, and description. From the Shop, it also shows how to buy it:
 
-- An available painting with a PayPal link shows its price on the button, for example **Get yours, $1,800**.
+- An available painting with a checkout link shows its price on the button, for example **Get yours, $1,800**. With a PayPal link too, **Pay with PayPal** sits beside it.
 - An available original says "One of one. This is the only original."
-- A painting with a price but no PayPal link shows **Ask to buy**, which opens an email.
+- A painting with a price but no links says "Online checkout for this painting opens soon." There is no email button for buying.
 - A sold painting says so and offers **Ask about similar work**.
 
 **See it on a wall** draws the painting to scale above an 84 inch sofa, using the `size` field. It understands sizes such as `24 × 36 in` and `60 x 90 cm`.
@@ -46,7 +46,7 @@ A black tile is an entry with `blank: true` and `image: ""`. The title on those 
 
 `status` is one of:
 
-- `"available"` — shows the price on the Shop. **Get yours** appears on the Shop detail when a PayPal link is set, and **Ask to buy** when it is not
+- `"available"` — shows the price on the Shop. **Get yours** appears on the Shop detail when a checkout or PayPal link is set
 - `"sold"` — shows **Sold** on the Shop
 - `"not-for-sale"` — shows **Not for sale** on the Shop
 
@@ -56,21 +56,18 @@ Mediums on the current list are oil on canvas panel and oil on stretched canvas.
 
 Each painting can be linked directly. On the Canvas, for example, is `portfolio.html#painting-on-the-canvas` (no price or Buy buttons) or `shop.html#painting-on-the-canvas` (price and Buy buttons).
 
-## PayPal later
+## Checkout links
 
-Buy buttons are already wired up, and they stay hidden until you give them a link. Nothing here is connected to a real PayPal account.
+Buy buttons are already wired up, and they stay hidden until you give them a link. Nothing here is connected to a real payment account. Each painting has two fields in `js/artworks.js`:
 
-When you want a button on one painting:
+- `checkoutLink` is the main **Get yours** button. Use a Stripe Payment Link (`https://buy.stripe.com/...`), with Cards, Apple Pay, Google Pay and Cash App Pay turned on in Stripe's payment method settings.
+- `paypalLink` adds **Pay with PayPal** beside it. If a painting has only a PayPal link, that becomes the **Get yours** button. `paypalButtonId` still works if PayPal gave you a hosted button id instead of a link.
 
-1. In PayPal, create a payment link or a hosted Buy Now button for that painting.
-2. Paste the link into `paypalLink` for that entry.
-   Or, if PayPal gave you a hosted button id instead of a link, paste the id into `paypalButtonId`.
-3. Leave the PayPal fields as `""` on paintings that should not have a button.
-4. Buttons only appear when the painting is `"available"`.
+Make one link per painting, at that painting's price, and paste it in. Leave a field as `""` when there is no link. Buttons only appear when the painting is `"available"`.
 
-Do not put a PayPal password, API secret, or client secret in this file. A payment link is meant to be public. A password is not.
+Do not put a password, API secret, or client secret in this file. A payment link is meant to be public. A password is not.
 
-On the Canvas currently has stand-in links containing the word `PLACEHOLDER`, so you can see both finishes. While a link contains that word, the detail shows a warning under the button. Replace those links before anyone uses them.
+On the Canvas currently has a stand-in PayPal link containing the word `PLACEHOLDER`. While a link contains that word, the detail shows a warning under the button. Replace it before anyone uses it.
 
 ## Shop details and proof lines
 
@@ -89,10 +86,10 @@ In `index.html`:
 
 - The About letter is Liz’s text. Edit it in the About section if a line should change.
 - The questions under the Shop are placeholders. Each heading and answer is in the Questions section.
-- The email is `blank@email.com` and is marked **Placeholder**. Put in the real address.
+- The email is `analizettbm@gmail.com`, on every page and in `SHOP_INFO`.
 - The Facebook and X icons point at `https://example.com` and are marked **Placeholder links**.
 
-The round mark is `images/mark.jpg`. The studio picture behind the letter is `images/about-studio.jpg`. The four home tiles use the other files in `images/`. Replace any of them with a photograph of the same name, or change the `src` in `index.html`. The same header and footer are on `portfolio.html` and `shop.html`. The email and social links are placeholders on each page.
+The round mark is `images/mark.jpg`. The studio picture behind the letter is `images/about-studio.jpg`. The four home tiles use the other files in `images/`. Replace any of them with a photograph of the same name, or change the `src` in `index.html`. The same header and footer are on `portfolio.html` and `shop.html`. The social links are placeholders on each page.
 
 ## Cloudflare Workers
 
