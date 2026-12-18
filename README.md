@@ -4,14 +4,16 @@ A portfolio for Liz Miranda, an oil painter in Texas. It is plain HTML, CSS, and
 
 The Portfolio and Shop show Liz's own paintings, listed in `js/artworks.js` with their pictures in `images/paintings/`. The About background and the round mark are still free-license samples, listed under Sample pictures.
 
+**Portfolio hidden (Dec 18, 2026).** Liz asked to hide the Portfolio for now. The header link, the homepage Portfolio row and the **See the portfolio** button are removed, `portfolio.html` is marked `noindex` and left out of `sitemap.xml`, but the page itself still works. To bring it back, restore those from the commit "Hide the portfolio and the home intro text" (or its pull request), set the robots tag back to `index, follow` and add the sitemap line again. The home intro heading and line were removed at the same time; the page keeps a hidden heading for screen readers.
+
 ## What is on the page
 
 The sections follow the layout Liz designed, top to bottom:
 
-1. Header — round mark and the name, then Home, About Me, Portfolio, Shop, Contact. It stays at the top while you scroll on wider screens.
+1. Header — round mark and the name, then Home, About Me, Shop, Contact (Portfolio is hidden for now). It stays at the top while you scroll on wider screens.
 2. About Me — the Dear Reader letter, over a studio picture. It is the first thing under the header.
-3. Home — a short intro line with **Find your painting** and **See the portfolio**.
-4. Portfolio — one sideways row of the paintings that have pictures. Each tile shows the title only. The row ends with a **See all** tile. The **See all 12 paintings** link above the row opens the same page, and the number counts itself from `js/artworks.js`.
+3. Home — the **Find your painting** button (the intro heading and line were removed).
+4. Portfolio (hidden for now) — one sideways row of the paintings that have pictures. Each tile shows the title only. The row ends with a **See all** tile. The **See all 12 paintings** link above the row opens the same page, and the number counts itself from `js/artworks.js`.
 5. Shop — eight paintings, four across, with the title and price under each one. **See the whole shop** opens the Shop page. Three short notes sit under it: every painting is an original, where to read about shipping and returns, and the ways to pay that Stripe checkout offers: card, Apple Pay, Link, Cash App Pay or bank.
 6. Before you buy — four short notes on shipping, care, drying and returns, with an **Ask Liz a question** button. Edit them in `index.html`.
 7. Footer — name, **Back to top**, contact, and two social icons.
