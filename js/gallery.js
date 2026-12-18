@@ -446,8 +446,8 @@
       actions.appendChild(payButton(checkout.url, "Get yours, " + price, "btn-primary"));
       if (paypal) actions.appendChild(payButton(paypal.url, "Pay with PayPal", "btn-ghost"));
       payNote.textContent = paypal
-        ? "Card, Apple Pay, Google Pay or Cash App, or pay with PayPal. Each opens a secure checkout in a new tab."
-        : "Card, Apple Pay, Google Pay or Cash App. Opens a secure checkout in a new tab.";
+        ? "Each opens a secure checkout in a new tab. Shipping ($15, US only) and sales tax are added at checkout."
+        : "Opens a secure Stripe checkout in a new tab. Shipping ($15, US only) and sales tax are added at checkout.";
     } else if (paypal) {
       actions.appendChild(payButton(paypal.url, "Get yours, " + price, "btn-primary"));
       payNote.textContent = "Opens PayPal in a new tab to pay.";
