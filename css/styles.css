@@ -926,16 +926,6 @@ nav a[aria-current="page"]::after {
   overflow-wrap: anywhere;
 }
 
-.placeholder {
-  display: inline-flex;
-  margin-top: var(--s-2);
-  padding: var(--s-1) var(--s-2);
-  border-radius: var(--radius);
-  background: hsl(var(--h) 70% 97% / 0.55);
-  color: var(--rose-800);
-  font-size: 0.875rem;
-  font-weight: 500;
-}
 
 .socials {
   display: flex;

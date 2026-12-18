@@ -2,7 +2,7 @@
 
 A portfolio for Liz Miranda, an oil painter in Texas. It is plain HTML, CSS, and a little JavaScript. There is no build step. Paths are relative, so the pages work when you open `index.html` on your computer and when Cloudflare serves the repository root.
 
-The Portfolio and Shop show Liz's own paintings, listed in `js/artworks.js` with their pictures in `images/paintings/`. The About background and the round mark are still free-license samples, listed under Sample pictures. The questions and the social links are still placeholders.
+The Portfolio and Shop show Liz's own paintings, listed in `js/artworks.js` with their pictures in `images/paintings/`. The About background and the round mark are still free-license samples, listed under Sample pictures. The questions are still placeholders.
 
 ## What is on the page
 
@@ -142,7 +142,7 @@ In `index.html`:
 - The email is `analizettbm@gmail.com`, on every page and in `SHOP_INFO`.
 - The Facebook and X icons point at `https://example.com` and are marked **Placeholder links**.
 
-The round mark is `images/mark.jpg`. The studio picture behind the letter is `images/about-studio.jpg`. Replace any of them with a photograph of the same name, or change the `src` in `index.html`. The same header and footer are on `portfolio.html` and `shop.html`. The social links are placeholders on each page.
+The round mark is `images/mark.jpg`. The studio picture behind the letter is `images/about-studio.jpg`. Replace any of them with a photograph of the same name, or change the `src` in `index.html`. The same header and footer are on `portfolio.html` and `shop.html`. The footer links to Liz's Instagram (lizmirandaart) and YouTube (@Artstudioliz) on each page.
 
 ## Cloudflare Workers
 
