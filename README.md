@@ -2,7 +2,7 @@
 
 A portfolio for Liz Miranda, an oil painter in Texas. It is plain HTML, CSS, and a little JavaScript. There is no build step. Paths are relative, so the pages work when you open `index.html` on your computer and when Cloudflare serves the repository root.
 
-The Portfolio and Shop show Liz's own paintings, listed in `js/artworks.js` with their pictures in `images/paintings/`. The pictures in the home tiles and the About background are still free-license samples, listed under Sample pictures. The questions and the social links are still placeholders.
+The Portfolio and Shop show Liz's own paintings, listed in `js/artworks.js` with their pictures in `images/paintings/`. The About background and the round mark are still free-license samples, listed under Sample pictures. The questions are still placeholders.
 
 ## What is on the page
 
@@ -10,13 +10,13 @@ The sections follow the layout Liz designed, top to bottom:
 
 1. Header — round mark and the name, then Home, About Me, Portfolio, Shop, Contact. It stays at the top while you scroll on wider screens.
 2. About Me — the Dear Reader letter, over a studio picture. It is the first thing under the header.
-3. Home — a short intro line with **Find your painting** and **See the portfolio**, then four tall pictures. About Me and Contact stay on this page. Portfolio opens `portfolio.html`. Shop opens `shop.html`.
+3. Home — a short intro line with **Find your painting** and **See the portfolio**.
 4. Portfolio — one sideways row of the paintings that have pictures. Each tile shows the title only. The row ends with a **See all** tile. The **See all 12 paintings** link above the row opens the same page, and the number counts itself from `js/artworks.js`.
 5. Shop — eight paintings, four across, with the title and price under each one. **See the whole shop** opens the Shop page. Three short notes sit under it: every painting is an original, where to read about shipping and returns, and the ways to pay that Stripe checkout offers: card, Apple Pay, Link, Cash App Pay or bank.
 6. Before you buy — four short notes on shipping, care, drying and returns, with an **Ask Liz a question** button. Edit them in `index.html`.
 7. Footer — name, **Back to top**, contact, and two social icons.
 
-`portfolio.html` is the full Portfolio: every entry in `js/artworks.js`, four across, including the solid black placeholders. Portfolio tiles show the title only. `shop.html` is the full Shop: every painting that has a picture, with its price. The two **See all** links do not go to the same page. The header links and the home tiles use those same two pages.
+`portfolio.html` is the full Portfolio: every entry in `js/artworks.js`, four across, including the solid black placeholders. Portfolio tiles show the title only. `shop.html` is the full Shop: every painting that has a picture, with its price. The two **See all** links do not go to the same page. The header links use those same two pages.
 
 Click a painting to open it. From the Portfolio, the detail shows the title, year, medium, size, and description. From the Shop, it also shows how to buy it:
 
@@ -142,7 +142,7 @@ In `index.html`:
 - The email is `analizettbm@gmail.com`, on every page and in `SHOP_INFO`.
 - The Facebook and X icons point at `https://example.com` and are marked **Placeholder links**.
 
-The round mark is `images/mark.jpg`. The studio picture behind the letter is `images/about-studio.jpg`. The four home tiles use the other files in `images/`. Replace any of them with a photograph of the same name, or change the `src` in `index.html`. The same header and footer are on `portfolio.html` and `shop.html`. The social links are placeholders on each page.
+The round mark is `images/mark.jpg`. The studio picture behind the letter is `images/about-studio.jpg`. Replace any of them with a photograph of the same name, or change the `src` in `index.html`. The same header and footer are on `portfolio.html` and `shop.html`. The footer links to Liz's Instagram (lizmirandaart) and YouTube (@Artstudioliz) on each page.
 
 ## Cloudflare Workers
 
@@ -180,18 +180,14 @@ The empty `.nojekyll` file tells GitHub to publish the folders as they are. Wran
 
 ## Sample pictures
 
-These stand in on the home tiles and the About background until Liz's own photographs replace them.
+These stand in on the About background and the round mark until Liz's own photographs replace them.
 
 | File | What it is | Credit |
 | --- | --- | --- |
-| `images/tile-about.jpg` | White roses and bridal shoes | [Unsplash](https://unsplash.com/photos/1594552072238) |
-| `images/tile-portfolio.jpg` | Pink and white roses | [Unsplash](https://unsplash.com/photos/1526047932273) |
-| `images/tile-shop.jpg` | Hands cutting a wedding cake | [Pexels, photo 19522701](https://www.pexels.com/photo/19522701/) |
-| `images/tile-contact.jpg` | A woman in a white dress | [Pexels, photo 8484213](https://www.pexels.com/photo/8484213/) |
 | `images/about-studio.jpg` | A woman painting outdoors | [Unsplash](https://unsplash.com/photos/1660092626225) |
 | `images/mark.jpg` | Rose, cropped for the round mark | [Unsplash](https://unsplash.com/photos/1496062031456) |
 
-Unsplash photos are used under the [Unsplash License](https://unsplash.com/license). Pexels photos are used under the [Pexels License](https://www.pexels.com/license/).
+Unsplash photos are used under the [Unsplash License](https://unsplash.com/license).
 
 ## Fonts
 
