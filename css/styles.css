@@ -647,7 +647,7 @@ nav a[aria-current="page"]::after {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   transition: opacity var(--slow) var(--ease-out), transform var(--slow) var(--ease-out);
 }
@@ -655,7 +655,7 @@ nav a[aria-current="page"]::after {
 /* A real painting shows whole, on a soft mat, with a shadow that follows
    its edge, so a round panel casts a round shadow. */
 .art-photo.is-painting img {
-  padding: 12%;
+  padding: 9%;
   object-fit: contain;
   filter: drop-shadow(0 0.35rem 0.5rem hsl(var(--h) 36% 15% / 0.22));
 }
@@ -682,7 +682,7 @@ nav a[aria-current="page"]::after {
 
 .art-photo.is-blank {
   display: grid;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 4 / 5;
   place-items: center;
   background: linear-gradient(160deg, var(--rose-800), var(--rose-900));
   color: var(--rose-200);
@@ -693,7 +693,7 @@ nav a[aria-current="page"]::after {
 
 .art-photo.is-missing {
   display: grid;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 4 / 5;
   place-items: center;
   color: var(--rose-800);
 }
@@ -772,7 +772,7 @@ nav a[aria-current="page"]::after {
   align-self: flex-start;
   justify-content: center;
   gap: var(--s-3);
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 4 / 5;
   border-radius: var(--radius);
   background: linear-gradient(165deg, var(--rose-400), var(--rose-500));
   color: var(--rose-50);
