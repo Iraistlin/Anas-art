@@ -9,6 +9,9 @@ For each painting in paintings.json (next to this script):
      of that ratio that stays inside them, plus a 3 px margin, so no dark
      border is left. Otherwise trim the long side, centered. Round paintings
      keep their circle, pulled in by "shrink" pixels to drop a dark rim.
+     "w_in", "h_in" and "edges" describe the photo as taken; "rotate"
+     (90, -90 or 180 degrees, 90 being counterclockwise) then turns the
+     cropped picture to how the painting hangs.
   2. Resize to 480, 800, 1200, 1600 and 2400 px wide, skipping any width
      larger than the source (never upscales), plus the source width itself
      when it is more than 10% wider than the largest of those.
@@ -171,6 +174,11 @@ def main(src_dir, out_dir):
             im = crop_inside_edges(im, p["w_in"], p["h_in"], p["edges"])
         else:
             im = crop_to_ratio(im, p["w_in"], p["h_in"])
+        if p.get("rotate"):
+            # Quarter turns only, which are lossless. 90 = counterclockwise.
+            im = im.transpose({90: Image.Transpose.ROTATE_90,
+                               -90: Image.Transpose.ROTATE_270,
+                               180: Image.Transpose.ROTATE_180}[p["rotate"]])
         sw = im.size[0]
         widths = [w for w in WIDTHS if w <= sw]
         if not widths or sw > widths[-1] * 1.1:
