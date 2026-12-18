@@ -11,6 +11,7 @@ node_modules
 README.md
 wrangler.jsonc
 wrangler.toml
+worker.js
 .DS_Store
 
 # Only Outfit 400 and 500 are used by the page.

@@ -144,7 +144,7 @@ The round mark is `images/mark.jpg`. The studio picture behind the letter is `im
 
 ## Cloudflare Workers
 
-The live site is the `main` branch, deployed as a static-assets Worker. The project name in Cloudflare is `anas-art`. There is no Worker script. `wrangler.jsonc` points the assets at the repository root, and `.assetsignore` leaves out git, this readme, the Wrangler config, `node_modules`, and the unused Outfit 300 font file.
+The live site is the `main` branch at https://lizmartstudio.com, deployed as a Worker with static assets. The project name in Cloudflare is `anas-art`. `wrangler.jsonc` points the assets at the repository root and attaches `lizmartstudio.com` and `www.lizmartstudio.com` as custom domains. The small Worker script, `worker.js`, sends `www.lizmartstudio.com` and the old `anas-art.zacharylinsenman101.workers.dev` address to `https://lizmartstudio.com` with a 301, keeping the path and query; every other request gets the site's files, so branch previews still work. `.assetsignore` leaves out git, this readme, the Wrangler config, `worker.js`, `node_modules`, and the unused Outfit 300 font file. Canonical links, `og:url`, `robots.txt` and `sitemap.xml` all use `https://lizmartstudio.com`.
 
 In the Workers Builds settings for this repository, use:
 
@@ -154,7 +154,7 @@ In the Workers Builds settings for this repository, use:
 | Build command | *(leave blank)* |
 | Deploy command | `npx wrangler deploy` |
 
-Merge to `main` and Cloudflare runs that deploy. The site is the files in the repository root (`index.html` and the folders next to it). Do not set a build command, and do not set an output directory other than the root. Paths in the page are relative, so they keep working on that host.
+Merge to `main` and Cloudflare runs that deploy. The site is the files in the repository root (`index.html` and the folders next to it). Do not set a build command, and do not set an output directory other than the root. Paths in the page are relative, so they keep working on preview hosts too.
 
 To check the upload list on your own computer, from the repository root:
 
