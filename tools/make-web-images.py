@@ -3,8 +3,12 @@
 Deterministic only: crop, resize, light sharpening. No generative or AI edits.
 
 For each painting in paintings.json (next to this script):
-  1. Crop to the painting's exact physical ratio by trimming the smallest
-     amount from the long side, centered. Round paintings keep their circle.
+  1. Crop to the painting's exact physical ratio. When "edges" lists how deep
+     the dark table, shadow or panel edge reaches in from each side (measured
+     at 5 evenly spaced spots, in source pixels), take the largest rectangle
+     of that ratio that stays inside them, plus a 3 px margin, so no dark
+     border is left. Otherwise trim the long side, centered. Round paintings
+     keep their circle, pulled in by "shrink" pixels to drop a dark rim.
   2. Resize to 480, 800, 1200, 1600 and 2400 px wide, skipping any width
      larger than the source (never upscales), plus the source width itself
      when it is more than 10% wider than the largest of those.
@@ -49,6 +53,75 @@ def crop_to_ratio(im, w_in, h_in):
     return im.crop((0, y0, w, y0 + nh))
 
 
+EDGE_MARGIN = 3
+SEG = 110  # length of each measured stretch along an edge
+
+
+def depth_profile(spots, n):
+    """Depth of the border at every pixel along an edge of length n."""
+    starts = [0, (n - SEG) // 4, (n - SEG) // 2, 3 * (n - SEG) // 4, n - SEG]
+    centers = [s + SEG / 2 for s in starts]
+    return np.interp(np.arange(n), centers, spots) + EDGE_MARGIN
+
+
+def crop_inside_edges(im, w_in, h_in, edges):
+    """Largest rectangle of ratio w_in:h_in that clears the measured borders."""
+    w, h = im.size
+    ratio = w_in / h_in
+    top = depth_profile(edges["top"], w)
+    bottom = depth_profile(edges["bottom"], w)
+    left = depth_profile(edges["left"], h)
+    right = depth_profile(edges["right"], h)
+
+    def fits(x0, y0, rw):
+        rh = rw / ratio
+        x1, y1 = x0 + rw, y0 + rh
+        if x1 > w or y1 > h:
+            return False
+        xs, ys = slice(int(x0), int(np.ceil(x1))), slice(int(y0), int(np.ceil(y1)))
+        return (y0 >= top[xs].max() and y1 <= h - bottom[xs].max()
+                and x0 >= left[ys].max() and x1 <= w - right[ys].max())
+
+    best = (0, 0, 0)
+    for step, xr, yr in [(4, range(0, w // 4, 4), range(0, h // 4, 4)), (1, None, None)]:
+        if xr is None:  # refine around the best coarse spot
+            bx, by = best[1], best[2]
+            xr = range(max(0, bx - 6), bx + 7)
+            yr = range(max(0, by - 6), by + 7)
+        for x0 in xr:
+            for y0 in yr:
+                lo, hi = best[0], min(w - x0, (h - y0) * ratio)
+                if hi <= lo or not fits(x0, y0, lo + 1):
+                    continue
+                while hi - lo > 0.5:
+                    mid = (lo + hi) / 2
+                    if fits(x0, y0, mid):
+                        lo = mid
+                    else:
+                        hi = mid
+                best = (lo, x0, y0)
+    rw, x0, y0 = best
+    rw = int(rw)
+    rh = round(rw / ratio)
+    return im.crop((x0, y0, x0 + rw, y0 + rh))
+
+
+def shrink_circle(im, px):
+    """Pull a round painting's circle in by px on every side and cut a fresh mask."""
+    w, h = im.size
+    d = min(w, h) - 2 * px
+    x0, y0 = (w - d) // 2, (h - d) // 2
+    im = im.crop((x0, y0, x0 + d, y0 + d))
+    s = 4  # draw the mask large and shrink it, for a smooth edge
+    mask = Image.new("L", (d * s, d * s), 0)
+    from PIL import ImageDraw
+    ImageDraw.Draw(mask).ellipse((0, 0, d * s - 1, d * s - 1), fill=255)
+    mask = mask.resize((d, d), Image.LANCZOS)
+    a = np.minimum(np.asarray(im.getchannel("A")), np.asarray(mask))
+    im.putalpha(Image.fromarray(a))
+    return im
+
+
 def sharpen_luma(rgb):
     """Unsharp mask on luminance only, then add the same change to R, G and B."""
     a = np.asarray(rgb).astype(np.int16)
@@ -91,7 +164,12 @@ def main(src_dir, out_dir):
                 outputMode="RGBA" if round_ else "RGB")
         im = im.convert("RGBA" if round_ else "RGB")
         before = im.size
-        if not round_:
+        if round_:
+            if p.get("shrink"):
+                im = shrink_circle(im, p["shrink"])
+        elif p.get("edges"):
+            im = crop_inside_edges(im, p["w_in"], p["h_in"], p["edges"])
+        else:
             im = crop_to_ratio(im, p["w_in"], p["h_in"])
         sw = im.size[0]
         widths = [w for w in WIDTHS if w <= sw]
