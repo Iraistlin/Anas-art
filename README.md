@@ -70,9 +70,11 @@ Each painting can be linked directly. Candle, for example, is `portfolio.html#pa
 
 ## Checkout links
 
-Buy buttons are already wired up, and they stay hidden until you give them a link. Nothing here is connected to a real payment account. Each painting has two fields in `js/artworks.js`:
+Buy buttons stay hidden until a painting has a link. Each painting has two fields in `js/artworks.js`:
 
 - `checkoutLink` is the main **Get yours** button. Use a Stripe Payment Link (`https://buy.stripe.com/...`), with Cards, Apple Pay, Google Pay and Cash App Pay turned on in Stripe's payment method settings.
+- Since Dec 18, 2026 every painting for sale has its own live Stripe Payment Link on Ana's account. Each adds a $15 US shipping line and sales tax, asks for a US shipping address, and closes after one sale. Mark a painting `"sold"` once it sells.
+- `test-listing.html` (served at `/test-listing`) is a hidden $0.50 listing for trying the checkout. It is `noindex`, not linked from any page and not in `sitemap.xml`.
 - `paypalLink` adds **Pay with PayPal** beside it. If a painting has only a PayPal link, that becomes the **Get yours** button. `paypalButtonId` still works if PayPal gave you a hosted button id instead of a link.
 
 Make one link per painting, at that painting's price, and paste it in. Leave a field as `""` when there is no link. Buttons only appear when the painting is `"available"`.
