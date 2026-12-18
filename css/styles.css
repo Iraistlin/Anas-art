@@ -647,9 +647,22 @@ nav a[aria-current="page"]::after {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   transition: opacity var(--slow) var(--ease-out), transform var(--slow) var(--ease-out);
+}
+
+/* A real painting shows whole, on a soft mat, with a shadow that follows
+   its edge, so a round panel casts a round shadow. */
+.art-photo.is-painting img {
+  padding: 9%;
+  object-fit: contain;
+  filter: drop-shadow(0 0.35rem 0.5rem hsl(var(--h) 36% 15% / 0.22));
+}
+
+.detail-photo > picture > img.is-round {
+  box-shadow: none;
+  filter: drop-shadow(0 0.75rem 1.25rem hsl(var(--h) 36% 15% / 0.35));
 }
 
 .art-photo img.is-loading {
@@ -669,7 +682,7 @@ nav a[aria-current="page"]::after {
 
 .art-photo.is-blank {
   display: grid;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 4 / 5;
   place-items: center;
   background: linear-gradient(160deg, var(--rose-800), var(--rose-900));
   color: var(--rose-200);
@@ -680,7 +693,7 @@ nav a[aria-current="page"]::after {
 
 .art-photo.is-missing {
   display: grid;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 4 / 5;
   place-items: center;
   color: var(--rose-800);
 }
@@ -759,7 +772,7 @@ nav a[aria-current="page"]::after {
   align-self: flex-start;
   justify-content: center;
   gap: var(--s-3);
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 4 / 5;
   border-radius: var(--radius);
   background: linear-gradient(165deg, var(--rose-400), var(--rose-500));
   color: var(--rose-50);
@@ -1104,7 +1117,12 @@ nav a[aria-current="page"]::after {
   background: linear-gradient(180deg, var(--rose-300), var(--rose-400));
 }
 
-.detail-photo > img {
+.detail-photo > picture {
+  display: contents;
+}
+
+.detail-photo > img,
+.detail-photo > picture > img {
   width: auto;
   max-width: 100%;
   max-height: 46vh;
@@ -1304,7 +1322,8 @@ nav a[aria-current="page"]::after {
   animation: fade-in var(--slow) var(--ease-out);
 }
 
-.detail-photo.is-wall > img {
+.detail-photo.is-wall > img,
+.detail-photo.is-wall > picture > img {
   visibility: hidden;
 }
 
@@ -1315,6 +1334,11 @@ nav a[aria-current="page"]::after {
   box-shadow:
     0 0.25rem 0.5rem -0.125rem hsl(30 30% 20% / 0.25),
     0 1rem 2rem -0.5rem hsl(30 30% 20% / 0.3);
+}
+
+.wall-art.is-round {
+  overflow: hidden;
+  border-radius: 50%;
 }
 
 .wall-art img {
@@ -1378,7 +1402,8 @@ nav a[aria-current="page"]::after {
     height: min(40rem, calc(100svh - var(--s-5)));
   }
 
-  .detail-photo > img {
+  .detail-photo > img,
+  .detail-photo > picture > img {
     max-height: calc(100% - var(--s-5));
   }
 }

@@ -108,6 +108,12 @@
         status: normalizeStatus(work && work.status),
         price: text(work && work.price),
         image: imageSrc(work && work.image),
+        photo: text(work && work.photo),
+        widths: Array.isArray(work && work.widths) ? work.widths.filter(function (w) { return w > 0; }) : [],
+        width: Number(work && work.width) || 0,
+        height: Number(work && work.height) || 0,
+        round: Boolean(work && work.round),
+        alt: text(work && work.alt),
         description: text(work && work.description),
         proof: text(work && work.proof),
         checkoutLink: text(work && work.checkoutLink),
@@ -155,7 +161,10 @@
       return;
     }
     var forSale = sells(container);
-    list.forEach(function (work) {
+    // On the full Portfolio and Shop pages the first row is in view at once,
+    // so only the pictures further down wait until they are scrolled to.
+    var fullPage = container.getAttribute("data-show") === "all" || container.getAttribute("data-show") === "shop";
+    list.forEach(function (work, index) {
       var button = document.createElement("button");
       button.type = "button";
       button.className = "art-card";
@@ -167,11 +176,16 @@
       if (work.image && !work.blank) {
         var img = document.createElement("img");
         img.alt = "";
-        img.loading = "lazy";
+        img.loading = fullPage && index < 4 ? "eager" : "lazy";
         img.decoding = "async";
         fadeInWhenLoaded(img);
-        img.src = work.image;
-        photo.appendChild(img);
+        if (work.photo && work.widths.length) {
+          photo.classList.add("is-painting");
+          photo.appendChild(pictureFor(work, img, "(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 300px"));
+        } else {
+          img.src = work.image;
+          photo.appendChild(img);
+        }
       } else if (work.blank) {
         photo.classList.add("is-blank");
         photo.textContent = "Coming soon";
@@ -210,6 +224,41 @@
       more.appendChild(small);
       container.appendChild(more);
     }
+  }
+
+  // Sizes for one painting: AVIF, then WebP, then JPEG (PNG for a round panel).
+  function srcset(work, ext) {
+    return work.widths.map(function (w) {
+      return work.photo + "-" + w + "w." + ext + " " + w + "w";
+    }).join(", ");
+  }
+
+  function fallbackSet(work) {
+    var ext = work.round ? "png" : "jpg";
+    var widths = work.round ? work.widths.filter(function (w) { return w <= 800; }) : work.widths;
+    return widths.map(function (w) {
+      return work.photo + "-" + w + "w." + ext + " " + w + "w";
+    }).join(", ");
+  }
+
+  function pictureFor(work, img, sizes) {
+    var picture = document.createElement("picture");
+    [["image/avif", "avif"], ["image/webp", "webp"]].forEach(function (pair) {
+      var source = document.createElement("source");
+      source.type = pair[0];
+      source.srcset = srcset(work, pair[1]);
+      source.sizes = sizes;
+      picture.appendChild(source);
+    });
+    if (work.width && work.height) {
+      img.width = work.width;
+      img.height = work.height;
+    }
+    img.sizes = sizes;
+    img.srcset = fallbackSet(work);
+    img.src = work.image;
+    picture.appendChild(img);
+    return picture;
   }
 
   function fadeInWhenLoaded(img) {
@@ -287,10 +336,33 @@
     setWall(false);
     photoBox.classList.toggle("is-blank", Boolean(work.blank));
     if (missing) missing.hidden = Boolean(work.image) || Boolean(work.blank);
+    var avif = document.getElementById("detail-avif");
+    var webp = document.getElementById("detail-webp");
+    var detailSizes = "(min-width: 901px) 50vw, 100vw";
+    [avif, webp].forEach(function (source) {
+      if (!source) return;
+      source.removeAttribute("srcset");
+      source.removeAttribute("sizes");
+    });
+    img.removeAttribute("srcset");
+    img.removeAttribute("sizes");
+    img.removeAttribute("width");
+    img.removeAttribute("height");
+    img.classList.toggle("is-round", Boolean(work.round));
     if (work.image && !work.blank) {
       img.hidden = false;
+      if (work.photo && work.widths.length) {
+        if (avif) { avif.sizes = detailSizes; avif.srcset = srcset(work, "avif"); }
+        if (webp) { webp.sizes = detailSizes; webp.srcset = srcset(work, "webp"); }
+        img.sizes = detailSizes;
+        img.srcset = fallbackSet(work);
+        if (work.width && work.height) {
+          img.width = work.width;
+          img.height = work.height;
+        }
+      }
       img.src = work.image;
-      img.alt = work.title;
+      img.alt = work.alt || work.title;
     } else {
       img.hidden = true;
       img.removeAttribute("src");
@@ -494,8 +566,9 @@
     art.style.width = artW * k + "px";
     art.style.height = artH * k + "px";
     art.style.bottom = (h - floorTop) + (SOFA_H_IN + GAP_IN) * k + "px";
+    if (work.round) art.classList.add("is-round");
     var copy = document.createElement("img");
-    copy.src = img.src;
+    copy.src = img.currentSrc || img.src;
     copy.alt = "";
     art.appendChild(copy);
 
@@ -505,6 +578,9 @@
   function parseSize(value) {
     var raw = text(value);
     var match = /(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)/i.exec(raw);
+    // A round panel, such as "6 in round", is as wide as it is tall.
+    var round = !match && /round/i.test(raw) && /(\d+(?:\.\d+)?)/.exec(raw);
+    if (round) match = [round[0], round[1], round[1]];
     if (!match) return null;
     var a = parseFloat(match[1]);
     var b = parseFloat(match[2]);

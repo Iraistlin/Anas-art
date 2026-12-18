@@ -91,7 +91,11 @@
   <dialog id="detail" class="detail" aria-labelledby="detail-title">
     <div class="detail-layout">
       <div class="detail-photo" id="detail-photo">
-        <img id="detail-image" alt="">
+        <picture id="detail-picture">
+          <source id="detail-avif" type="image/avif">
+          <source id="detail-webp" type="image/webp">
+          <img id="detail-image" alt="">
+        </picture>
         <div class="wall" id="detail-wall" aria-hidden="true"></div>
         <button type="button" class="btn btn-ghost wall-toggle" id="detail-wall-toggle" aria-pressed="false" hidden>See it on a wall</button>
         <p id="detail-missing" class="missing" hidden>Image not found. Check the file name in js/artworks.js.</p>
