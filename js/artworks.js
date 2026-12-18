@@ -70,7 +70,7 @@ window.SHOP_INFO = {
   // One sentence: where it ships from, how soon, and what shipping costs.
   shipping: "Ships from Texas, packed for the trip, to US addresses only.",
   // One sentence: the return terms.
-  returns: ""
+  returns: "Returns within 14 days of delivery."
 };
 
 window.ARTWORKS = [
