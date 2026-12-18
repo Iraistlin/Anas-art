@@ -2,7 +2,7 @@
 
 A portfolio for Liz Miranda, an oil painter in Texas. It is plain HTML, CSS, and a little JavaScript. There is no build step. Paths are relative, so the pages work when you open `index.html` on your computer and when Cloudflare serves the repository root.
 
-The pictures in the home tiles, the About background, and the gallery are free-license samples, listed under Sample pictures. Swap the gallery files for photographs of the real paintings and edit `js/artworks.js`. The questions and the social links are still placeholders.
+The Portfolio and Shop show Liz's own paintings, listed in `js/artworks.js` with their pictures in `images/paintings/`. The pictures in the home tiles and the About background are still free-license samples, listed under Sample pictures. The questions and the social links are still placeholders.
 
 ## What is on the page
 
@@ -40,6 +40,18 @@ Click a painting to open it. From the Portfolio, the detail shows the title, yea
 7. Set `shopHome` to `true` if it should also be one of the eight paintings on the homepage Shop. Leave it off to show the painting only on the full Portfolio and Shop pages.
 8. Save the file and refresh the browser.
 
+### Web sizes for a real painting
+
+The paintings in `images/paintings/` come in several widths and formats, so phones load small files and large screens get sharp ones. To make them for a new painting:
+
+1. Put the edited photo in a folder, cropped to the painting's edges.
+2. Add the painting to `tools/paintings.json`: the photo's file name, the title, the width and height in inches, `"round": true` for a round panel, and a one-sentence `alt` that says what the painting shows.
+3. From the repository root run `python3 tools/make-web-images.py PHOTO_FOLDER images/paintings` (needs Python with Pillow 11 or later and NumPy).
+
+The script only crops, resizes and sharpens lightly. It crops the photo to the painting's exact proportions by trimming the least it can from the long side, makes widths of 480, 800, 1200, 1600 and 2400 pixels (never larger than the photo, plus the photo's own width), and saves each as AVIF, WebP and JPEG in sRGB with the artist's name and copyright in the file. Round panels keep a clear background and get a small PNG in place of the JPEG. `tools/paintings-report.json` lists the sizes it made.
+
+In `js/artworks.js`, set `photo` to the start of the file names (for example `images/paintings/candle-oil-on-panel`), `widths` and `width`/`height` from the report, `image` to the 800 pixel JPEG (or the largest under it), and `alt` to the same sentence. The `tools` folder is not uploaded to the site.
+
 The homepage Portfolio row lists every piece that has a picture. `portfolio.html` lists those and then the black placeholders. The homepage Shop lists the pieces with `shopHome: true` (eight of them). `shop.html` lists every piece that has a picture.
 
 A black tile is an entry with `blank: true` and `image: ""`. The title on those tiles is **Coming Soon**. To use the spot, set `image`, `title`, and `price`, then set `blank` to `false`.
@@ -52,9 +64,9 @@ A black tile is an entry with `blank: true` and `image: ""`. The title on those 
 
 Leave `price` as `""` when you would rather show "Price on request" on the Shop. The Portfolio does not show a price line.
 
-Mediums on the current list are oil on canvas panel and oil on stretched canvas.
+Every painting on the current list is oil on panel.
 
-Each painting can be linked directly. On the Canvas, for example, is `portfolio.html#painting-on-the-canvas` (no price or Buy buttons) or `shop.html#painting-on-the-canvas` (price and Buy buttons).
+Each painting can be linked directly. Candle, for example, is `portfolio.html#painting-candle` (no price or Buy buttons) or `shop.html#painting-candle` (price and Buy buttons).
 
 ## Checkout links
 
@@ -67,7 +79,7 @@ Make one link per painting, at that painting's price, and paste it in. Leave a f
 
 Do not put a password, API secret, or client secret in this file. A payment link is meant to be public. A password is not.
 
-On the Canvas currently has a stand-in PayPal link containing the word `PLACEHOLDER`. While a link contains that word, the detail shows a warning under the button. Replace it before anyone uses it.
+If a link contains the word `PLACEHOLDER`, the detail shows a warning under the button. Replace it before anyone uses it.
 
 ## Pricing
 
@@ -79,6 +91,10 @@ Every painting uses the same rule, so the same size and surface always get the s
 
 | Size | Panel | Stretched canvas |
 |---|---|---|
+| 4 × 4 in | $55 | $65 |
+| 4 × 6 in | $75 | $75 |
+| 4 × 8 in, 5 × 7 in, 6 × 6 in | $85 | $95 |
+| 8 × 8 in | $115 | $125 |
 | 8 × 10 in | $135 | $145 |
 | 16 × 20 in | $265 | $295 |
 | 16 × 24 in | $295 | $325 |
@@ -87,6 +103,8 @@ Every painting uses the same rule, so the same size and surface always get the s
 | 24 × 30 in | $405 | $445 |
 | 24 × 36 in | $445 | $495 |
 | 30 × 40 in | $525 | $575 |
+
+A round panel is priced as a square of its diameter, so a 6 inch round is priced as 6 × 6.
 
 Start low and raise about 10% after a strong year. Avoid sales and markdowns, since lowering a price is harder on trust than raising one.
 
@@ -160,7 +178,7 @@ The empty `.nojekyll` file tells GitHub to publish the folders as they are. Wran
 
 ## Sample pictures
 
-These stand in until the real paintings are ready. The four botanical cards and the autumn still life are original drawings made for this site. Mona Lisa is public domain.
+These stand in on the home tiles and the About background until Liz's own photographs replace them.
 
 | File | What it is | Credit |
 | --- | --- | --- |
@@ -170,14 +188,6 @@ These stand in until the real paintings are ready. The four botanical cards and 
 | `images/tile-contact.jpg` | A woman in a white dress | [Pexels, photo 8484213](https://www.pexels.com/photo/8484213/) |
 | `images/about-studio.jpg` | A woman painting outdoors | [Unsplash](https://unsplash.com/photos/1660092626225) |
 | `images/mark.jpg` | Rose, cropped for the round mark | [Unsplash](https://unsplash.com/photos/1496062031456) |
-| `images/garden-terrace.jpg` | A woman in a white dress on a garden terrace | [Pexels, photo 4729631](https://www.pexels.com/photo/4729631/), Leeloo The First |
-| `images/on-the-canvas.jpg` | A hand painting on canvas | [Pexels, photo 15686006](https://www.pexels.com/photo/15686006/), Natali Smirnova |
-| `images/red-rose.jpg` | Pink and white roses | [Pexels, photo 20440303](https://www.pexels.com/photo/20440303/), Luis Alberto Barrera Diaz |
-| `images/open-sky.jpg` | A pink rose against blue sky | [Pexels, photo 26824434](https://www.pexels.com/photo/26824434/), Ellie Burgin |
-| `images/paint-water.jpg` | Paintbrushes on wood | [Pexels, photo 5583053](https://www.pexels.com/photo/5583053/), Polina Tankilevitch |
-| `images/mona-lisa.jpg` | Mona Lisa | Leonardo da Vinci, public domain, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg) |
-| `images/teal-wash.jpg` | A soft pink and green wash | [Pexels, photo 32171492](https://www.pexels.com/photo/32171492/), Landiva W. Souza |
-| `images/olive-leaves.svg`, `vase-study.svg`, `leaf-sprig.svg`, `leaf-sprig-two.svg`, `autumn-still.svg` | Original drawings | Made for this site |
 
 Unsplash photos are used under the [Unsplash License](https://unsplash.com/license). Pexels photos are used under the [Pexels License](https://www.pexels.com/license/).
 

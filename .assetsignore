@@ -15,3 +15,6 @@ wrangler.toml
 
 # Only Outfit 400 and 500 are used by the page.
 fonts/outfit-latin-300-normal.woff2
+
+# Tools for making the web pictures.
+tools

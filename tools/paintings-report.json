@@ -1,0 +1,310 @@
+{
+ "painting-02.jpg": {
+  "base": "study-of-sculpture-oil-on-panel",
+  "before": [
+   1378,
+   952
+  ],
+  "cropped": [
+   1333,
+   952
+  ],
+  "sizes": [
+   [
+    480,
+    343
+   ],
+   [
+    800,
+    571
+   ],
+   [
+    1200,
+    857
+   ],
+   [
+    1333,
+    952
+   ]
+  ]
+ },
+ "painting-03.jpg": {
+  "base": "contour-oil-on-panel",
+  "before": [
+   963,
+   1340
+  ],
+  "cropped": [
+   957,
+   1340
+  ],
+  "sizes": [
+   [
+    480,
+    672
+   ],
+   [
+    800,
+    1120
+   ],
+   [
+    957,
+    1340
+   ]
+  ]
+ },
+ "painting-04.jpg": {
+  "base": "candle-oil-on-panel",
+  "before": [
+   759,
+   1550
+  ],
+  "cropped": [
+   759,
+   1518
+  ],
+  "sizes": [
+   [
+    480,
+    960
+   ],
+   [
+    759,
+    1518
+   ]
+  ]
+ },
+ "painting-05.jpg": {
+  "base": "white-roses-oil-on-panel",
+  "before": [
+   1923,
+   1493
+  ],
+  "cropped": [
+   1866,
+   1493
+  ],
+  "sizes": [
+   [
+    480,
+    384
+   ],
+   [
+    800,
+    640
+   ],
+   [
+    1200,
+    960
+   ],
+   [
+    1600,
+    1280
+   ],
+   [
+    1866,
+    1493
+   ]
+  ]
+ },
+ "painting-06.jpg": {
+  "base": "bouquet-of-roses-oil-on-panel",
+  "before": [
+   1486,
+   1920
+  ],
+  "cropped": [
+   1486,
+   1858
+  ],
+  "sizes": [
+   [
+    480,
+    600
+   ],
+   [
+    800,
+    1000
+   ],
+   [
+    1200,
+    1500
+   ],
+   [
+    1486,
+    1858
+   ]
+  ]
+ },
+ "painting-07.jpg": {
+  "base": "figure-study-oil-on-panel",
+  "before": [
+   755,
+   1568
+  ],
+  "cropped": [
+   755,
+   1510
+  ],
+  "sizes": [
+   [
+    480,
+    960
+   ],
+   [
+    755,
+    1510
+   ]
+  ]
+ },
+ "painting-08.jpg": {
+  "base": "portrait-study-oil-on-panel",
+  "before": [
+   1161,
+   1151
+  ],
+  "cropped": [
+   1151,
+   1151
+  ],
+  "sizes": [
+   [
+    480,
+    480
+   ],
+   [
+    800,
+    800
+   ],
+   [
+    1151,
+    1151
+   ]
+  ]
+ },
+ "painting-09-round.png": {
+  "base": "pink-rose-oil-on-panel",
+  "before": [
+   1125,
+   1125
+  ],
+  "cropped": [
+   1125,
+   1125
+  ],
+  "sizes": [
+   [
+    480,
+    480
+   ],
+   [
+    800,
+    800
+   ],
+   [
+    1125,
+    1125
+   ]
+  ]
+ },
+ "painting-10.jpg": {
+  "base": "eye-study-oil-on-panel",
+  "before": [
+   765,
+   757
+  ],
+  "cropped": [
+   757,
+   757
+  ],
+  "sizes": [
+   [
+    480,
+    480
+   ],
+   [
+    757,
+    757
+   ]
+  ]
+ },
+ "painting-11.jpg": {
+  "base": "figure-in-oil-oil-on-panel",
+  "before": [
+   1178,
+   758
+  ],
+  "cropped": [
+   1137,
+   758
+  ],
+  "sizes": [
+   [
+    480,
+    320
+   ],
+   [
+    800,
+    533
+   ],
+   [
+    1137,
+    758
+   ]
+  ]
+ },
+ "painting-12-round.png": {
+  "base": "study-of-her-oil-on-panel",
+  "before": [
+   1538,
+   1538
+  ],
+  "cropped": [
+   1538,
+   1538
+  ],
+  "sizes": [
+   [
+    480,
+    480
+   ],
+   [
+    800,
+    800
+   ],
+   [
+    1200,
+    1200
+   ],
+   [
+    1538,
+    1538
+   ]
+  ]
+ },
+ "painting-13.jpg": {
+  "base": "untitled-oil-on-panel",
+  "before": [
+   1166,
+   1157
+  ],
+  "cropped": [
+   1157,
+   1157
+  ],
+  "sizes": [
+   [
+    480,
+    480
+   ],
+   [
+    800,
+    800
+   ],
+   [
+    1157,
+    1157
+   ]
+  ]
+ }
+}
