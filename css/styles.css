@@ -424,6 +424,10 @@ nav a[aria-current="page"]::after {
   font-size: 1.125rem;
 }
 
+.visually-hidden + .hero-actions {
+  margin-top: 0;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
