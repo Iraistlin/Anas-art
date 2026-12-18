@@ -12,7 +12,7 @@ The sections follow the layout Liz designed, top to bottom:
 2. About Me — the Dear Reader letter, over a studio picture. It is the first thing under the header.
 3. Home — a short intro line with **Find your painting** and **See the portfolio**, then four tall pictures. About Me and Contact stay on this page. Portfolio opens `portfolio.html`. Shop opens `shop.html`.
 4. Portfolio — one sideways row of the paintings that have pictures. Each tile shows the title only. The row ends with a **See all** tile. The **See all 12 paintings** link above the row opens the same page, and the number counts itself from `js/artworks.js`.
-5. Shop — eight paintings, four across, with the title and price under each one. **See the whole shop** opens the Shop page. Three short notes sit under it: every painting is an original, where to read about shipping and returns, and the ways to pay: card, Apple Pay, Google Pay, Cash App or PayPal.
+5. Shop — eight paintings, four across, with the title and price under each one. **See the whole shop** opens the Shop page. Three short notes sit under it: every painting is an original, where to read about shipping and returns, and the ways to pay that Stripe checkout offers: card, Apple Pay, Link, Cash App Pay or bank.
 6. Before you buy — four short notes on shipping, care, drying and returns, with an **Ask Liz a question** button. Edit them in `index.html`.
 7. Footer — name, **Back to top**, contact, and two social icons.
 
