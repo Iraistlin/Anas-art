@@ -1,14 +1,27 @@
 {
-  // Static site only. No Worker script.
+  // Static site plus a small Worker (worker.js) that 301-redirects
+  // www.lizmartstudio.com and the old workers.dev address to
+  // https://lizmartstudio.com, same path and query.
   // Workers Builds for project "anas-art":
   //   Root directory: /
   //   Build command: (leave blank)
   //   Deploy command: npx wrangler deploy
   //   Branch builds run "npx wrangler preview", which needs the previews block.
   "name": "anas-art",
+  "main": "worker.js",
   "compatibility_date": "2026-10-21",
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    "binding": "ASSETS",
+    // The Worker has to see every request to redirect by host name.
+    "run_worker_first": true
   },
+  "routes": [
+    { "pattern": "lizmartstudio.com", "custom_domain": true },
+    { "pattern": "www.lizmartstudio.com", "custom_domain": true }
+  ],
+  // Kept on so the old address can redirect and branch previews still build.
+  "workers_dev": true,
+  "preview_urls": true,
   "previews": {}
 }
