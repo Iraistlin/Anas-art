@@ -66,7 +66,7 @@
    While they are "", the painting page points to the Before you buy questions. */
 window.SHOP_INFO = {
   // Where "Ask about this painting" emails go.
-  email: "analizettbm@gmail.com",
+  email: "lizmirandaart@gmail.com",
   // One sentence: where it ships from, how soon, and what shipping costs.
   shipping: "Ships from Texas, packed for the trip, to US addresses only.",
   // One sentence: the return terms.

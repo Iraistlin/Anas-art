@@ -141,7 +141,7 @@ In `index.html`:
 
 - The About letter is Liz’s text. Edit it in the About section if a line should change.
 - The questions under the Shop (Shipping, Care, Drying and varnish, Returns) are in the Questions section of `index.html`. Returns: 14 days from delivery, buyer pays return shipping, refund of the painting price, damage reported within 48 hours with photos, commissions final sale. Change the window there and in `SHOP_INFO.returns` in `js/artworks.js` together.
-- The email is `analizettbm@gmail.com`, on every page and in `SHOP_INFO`.
+- The email is `lizmirandaart@gmail.com`, on every page and in `SHOP_INFO`.
 - The footer icons link to Liz's Instagram (`https://www.instagram.com/lizmirandaart`) and YouTube (`https://www.youtube.com/@Artstudioliz`).
 
 The round mark is `images/mark.jpg`. The studio picture behind the letter is `images/about-studio.jpg`. Replace any of them with a photograph of the same name, or change the `src` in `index.html`. The same header and footer are on `portfolio.html` and `shop.html`. The footer links to Liz's Instagram (lizmirandaart) and YouTube (@Artstudioliz) on each page.
